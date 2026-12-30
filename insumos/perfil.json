@@ -1,0 +1,19 @@
+{
+ "perfil": "conta-de-agua",
+ "titulo": "Conta de Água",
+ "situacao": "proposto",
+ "fonte": ".",
+ "dclgen": "dclgen",
+ "jcl": "jcl",
+ "programas": ["AGUB010", "AGUS020", "AGUB030", "AGUB040"],
+ "esquemas": ["ddl/agu-tabelas.sql"],
+ "insumos_dados": ["insumos/modelo-novo.sql", "insumos/dicionario-novo.md"],
+ "ddl_destino": "insumos/modelo-novo.sql",
+ "somente_leitura": ["cbl", "cpy", "dclgen", "jcl", "ddl", "dados", "insumos"],
+ "escopo_padrao": {
+  "Objetivo": "documentar o sistema atual e escrever as histórias do sistema novo",
+  "Processo de negócio": "conta de água, da leitura do hidrômetro ao pagamento, ao atraso e ao corte",
+  "Fora do escopo": "cadastro de clientes, impressão da conta e a rotina AGUX900, da área de campo",
+  "Insumos ausentes": "fonte da rotina AGUX900"
+ }
+}

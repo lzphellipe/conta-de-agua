@@ -1,0 +1,410 @@
+{
+ "programas": [
+  {
+   "programa": "AGUB010",
+   "arquivo": "cbl/AGUB010.cbl",
+   "tipo": "cobol",
+   "linhas": 242,
+   "sha256": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631",
+   "chama": [
+    "AGUS020"
+   ],
+   "le": [
+    "AGU_FATURA",
+    "AGU_LIGACAO"
+   ],
+   "grava": [
+    "AGU_FATURA",
+    "AGU_LIGACAO",
+    "REG-REJEITO"
+   ],
+   "sql": 9,
+   "erros": 0,
+   "avisos": 0
+  },
+  {
+   "programa": "AGUB030",
+   "arquivo": "cbl/AGUB030.cbl",
+   "tipo": "cobol",
+   "linhas": 156,
+   "sha256": "75fe39e56a2ca310334c503b107a22baebfb174553de80630c121cbbf9e3f310",
+   "chama": [
+    "AGUX900"
+   ],
+   "le": [
+    "AGU_FATURA",
+    "AGU_LIGACAO"
+   ],
+   "grava": [
+    "AGU_FATURA",
+    "AGU_LIGACAO"
+   ],
+   "sql": 15,
+   "erros": 0,
+   "avisos": 0
+  },
+  {
+   "programa": "AGUB040",
+   "arquivo": "cbl/AGUB040.cbl",
+   "tipo": "cobol",
+   "linhas": 142,
+   "sha256": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd",
+   "chama": [],
+   "le": [
+    "AGU_FATURA"
+   ],
+   "grava": [
+    "AGU_FATURA",
+    "AGU_LIGACAO",
+    "REG-REJEITO"
+   ],
+   "sql": 8,
+   "erros": 0,
+   "avisos": 0
+  },
+  {
+   "programa": "AGUS020",
+   "arquivo": "cbl/AGUS020.cbl",
+   "tipo": "cobol",
+   "linhas": 63,
+   "sha256": "187f4dc02d0df1c674cd79934132379ca26ef2d25418fe99f7f7aeb717907f38",
+   "chama": [],
+   "le": [],
+   "grava": [],
+   "sql": 0,
+   "erros": 0,
+   "avisos": 0
+  }
+ ],
+ "tabelas": [
+  {
+   "membro": "AGUFATU",
+   "tabela": "AGU_FATURA",
+   "colunas": [
+    {
+     "coluna": "NR_LIGACAO",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "AA_MM_REF",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "DT_VENCIMENTO",
+     "tipo": "DATE",
+     "nulo": false
+    },
+    {
+     "coluna": "QT_CONSUMO",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "IN_LEITURA",
+     "tipo": "CHAR(1)",
+     "nulo": false
+    },
+    {
+     "coluna": "VL_AGUA",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VL_ESGOTO",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VL_MULTA",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VL_JUROS",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VL_TOTAL",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "CD_SITUACAO",
+     "tipo": "CHAR(1)",
+     "nulo": false
+    },
+    {
+     "coluna": "DT_PAGAMENTO",
+     "tipo": "DATE",
+     "nulo": true
+    },
+    {
+     "coluna": "VL_PAGO",
+     "tipo": "DECIMAL(9,2)",
+     "nulo": true
+    }
+   ]
+  },
+  {
+   "membro": "AGULIGA",
+   "tabela": "AGU_LIGACAO",
+   "colunas": [
+    {
+     "coluna": "NR_LIGACAO",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "NM_CLIENTE",
+     "tipo": "CHAR(40)",
+     "nulo": false
+    },
+    {
+     "coluna": "CD_CATEGORIA",
+     "tipo": "CHAR(1)",
+     "nulo": false
+    },
+    {
+     "coluna": "CD_SITUACAO",
+     "tipo": "CHAR(1)",
+     "nulo": false
+    },
+    {
+     "coluna": "IN_ESGOTO",
+     "tipo": "CHAR(1)",
+     "nulo": false
+    },
+    {
+     "coluna": "NR_ULT_LEITURA",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "DT_ULT_LEITURA",
+     "tipo": "DATE",
+     "nulo": false
+    }
+   ]
+  },
+  {
+   "membro": "modelo-novo.sql",
+   "tabela": "LIGACAO",
+   "colunas": [
+    {
+     "coluna": "ID",
+     "tipo": "BIGINT",
+     "nulo": false
+    },
+    {
+     "coluna": "NOME_CLIENTE",
+     "tipo": "VARCHAR(80)",
+     "nulo": false
+    },
+    {
+     "coluna": "CATEGORIA",
+     "tipo": "VARCHAR(12)",
+     "nulo": false
+    },
+    {
+     "coluna": "SITUACAO",
+     "tipo": "VARCHAR(12)",
+     "nulo": false
+    },
+    {
+     "coluna": "POSSUI_ESGOTO",
+     "tipo": "BOOLEAN",
+     "nulo": false
+    },
+    {
+     "coluna": "ULTIMA_LEITURA",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "DATA_LEITURA",
+     "tipo": "DATE",
+     "nulo": false
+    }
+   ]
+  },
+  {
+   "membro": "modelo-novo.sql",
+   "tabela": "FATURA",
+   "colunas": [
+    {
+     "coluna": "ID",
+     "tipo": "BIGINT",
+     "nulo": false
+    },
+    {
+     "coluna": "LIGACAO_ID",
+     "tipo": "BIGINT",
+     "nulo": false
+    },
+    {
+     "coluna": "REFERENCIA",
+     "tipo": "CHAR(7)",
+     "nulo": false
+    },
+    {
+     "coluna": "VENCIMENTO",
+     "tipo": "DATE",
+     "nulo": false
+    },
+    {
+     "coluna": "CONSUMO_M3",
+     "tipo": "INTEGER",
+     "nulo": false
+    },
+    {
+     "coluna": "VALOR_AGUA",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VALOR_ESGOTO",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VALOR_MULTA",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VALOR_JUROS",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "VALOR_TOTAL",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": false
+    },
+    {
+     "coluna": "SITUACAO",
+     "tipo": "VARCHAR(12)",
+     "nulo": false
+    },
+    {
+     "coluna": "DATA_PAGAMENTO",
+     "tipo": "DATE",
+     "nulo": true
+    },
+    {
+     "coluna": "VALOR_PAGO",
+     "tipo": "NUMERIC(11,2)",
+     "nulo": true
+    },
+    {
+     "coluna": "CANAL_ENVIO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false
+    }
+   ]
+  }
+ ],
+ "jcl": [
+  {
+   "arquivo": "AGUDIA.jcl",
+   "passos": [
+    {
+     "passo": "BAIXA",
+     "programa": "AGUB040",
+     "linha": 5
+    },
+    {
+     "passo": "ENCARGOS",
+     "programa": "AGUB030",
+     "linha": 11
+    }
+   ]
+  },
+  {
+   "arquivo": "AGUMES.jcl",
+   "passos": [
+    {
+     "passo": "FATURAR",
+     "programa": "AGUB010",
+     "linha": 5
+    }
+   ]
+  }
+ ],
+ "externos": {
+  "AGUX900": [
+   "AGUB030"
+  ]
+ },
+ "fora_da_rodada": {},
+ "copys_sem_fonte": {},
+ "escritas": {
+  "SQL-AGUB010-172": {
+   "tabela": "AGU_FATURA",
+   "colunas": [
+    "NR_LIGACAO",
+    "AA_MM_REF",
+    "DT_VENCIMENTO",
+    "QT_CONSUMO",
+    "IN_LEITURA",
+    "VL_AGUA",
+    "VL_ESGOTO",
+    "VL_MULTA",
+    "VL_JUROS",
+    "VL_TOTAL",
+    "CD_SITUACAO"
+   ]
+  },
+  "SQL-AGUB010-198": {
+   "tabela": "AGU_LIGACAO",
+   "colunas": [
+    "NR_ULT_LEITURA",
+    "DT_ULT_LEITURA"
+   ]
+  },
+  "ARQ-AGUB010-218": {
+   "tabela": "REG-REJEITO",
+   "colunas": [
+    "*"
+   ]
+  },
+  "SQL-AGUB030-98": {
+   "tabela": "AGU_FATURA",
+   "colunas": [
+    "VL_MULTA",
+    "VL_JUROS",
+    "VL_TOTAL",
+    "CD_SITUACAO"
+   ]
+  },
+  "SQL-AGUB030-143": {
+   "tabela": "AGU_LIGACAO",
+   "colunas": [
+    "CD_SITUACAO"
+   ]
+  },
+  "SQL-AGUB040-88": {
+   "tabela": "AGU_FATURA",
+   "colunas": [
+    "CD_SITUACAO",
+    "DT_PAGAMENTO",
+    "VL_PAGO"
+   ]
+  },
+  "SQL-AGUB040-116": {
+   "tabela": "AGU_LIGACAO",
+   "colunas": [
+    "CD_SITUACAO"
+   ]
+  },
+  "ARQ-AGUB040-135": {
+   "tabela": "REG-REJEITO",
+   "colunas": [
+    "*"
+   ]
+  }
+ }
+}

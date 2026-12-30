@@ -1,0 +1,112 @@
+{
+ "medido": {
+  "em": "2026-12-30T01:06:40Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "136eac529ccf841a7e2f72a482f9f0c64ff7d1077a10a9c7449ccfd141f843da",
+   "entrada": "0c903d11da066fcdb83a3e12ace0f4d23dd6067171397b86fbc6c8dfcab1f900",
+   "fonte": "75fe39e56a2ca310334c503b107a22baebfb174553de80630c121cbbf9e3f310"
+  }
+ },
+ "nota": {
+  "em": "2026-12-30T01:06:38Z",
+  "feito": "Revisada a versao atual das cinco regras contra JCL, fonte, copybook, fatos e DEC-009/DEC-010; atualizei refutacao/AGUB030.md",
+  "proximo": "Rodar conferir 3 --raiz docs/reverso-cobol --programa AGUB030 e confirmar ou refutar",
+  "lido": [
+   "cbl/AGUB030.cbl:22-156"
+  ],
+  "duvidas": [],
+  "marcas": {
+   "entrega": "136eac529ccf841a7e2f72a482f9f0c64ff7d1077a10a9c7449ccfd141f843da",
+   "entrada": "0c903d11da066fcdb83a3e12ace0f4d23dd6067171397b86fbc6c8dfcab1f900",
+   "fonte": "75fe39e56a2ca310334c503b107a22baebfb174553de80630c121cbbf9e3f310"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:43:33Z",
+   "feito": "Revisão atual das cinco regras AGUB030; JCL, fonte, DCLGEN e decisões comparados",
+   "proximo": "Atualizar refutacao/AGUB030.md com o hash atual e fechar tentativas, omissões e descartes",
+   "lido": [
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": [
+    "Nenhuma dúvida adicional além das DEC-001 e DEC-002 já abertas"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:44:07Z",
+   "feito": "refutacao/AGUB030.md atualizada com hash 5544817f...; regras 001 e 003 corrigidas, demais confirmadas",
+   "proximo": "Executar conferir 3 e validar que só restam CORRIGIR/REFUTADA",
+   "lido": [
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": [
+    "Nenhuma dúvida adicional"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:46:06Z",
+   "feito": "Releitura completa das regras 001 a 005 e das linhas 46-156 do fonte; JCL AGUDIA e copybooks AGUFATU/AGULIGA conferidos",
+   "proximo": "Atualizar refutacao/AGUB030.md com hash atual e fechar tentativas por regra",
+   "lido": [
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": [
+    "Nenhuma dúvida adicional"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:46:29Z",
+   "feito": "Atualizei refutacao/AGUB030.md com o hash atual 5bbc17eb...; revisao fecha apenas com RN-001 e RN-003 como CORRIGIR",
+   "proximo": "Devolver RN-001 e RN-003 ao analista; RN-002, RN-004 e RN-005 permanecem confirmadas",
+   "lido": [
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": [
+    "Nenhuma dúvida adicional"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:50:16Z",
+   "feito": "Revisada a versao atual das 5 regras contra fonte, JCL, copybooks, DEC e descartes; RN-001 e RN-003 ficaram CORRIGIR",
+   "proximo": "Devolver RN-001 e RN-003 ao analista; RN-002, RN-004 e RN-005 permanecem confirmadas",
+   "lido": [
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": [
+    "Nenhuma duvida adicional; DEC-001 e DEC-010 permanecem abertas"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:52:16Z",
+   "feito": "Revisadas as 5 regras contra os fontes de AGUB030",
+   "proximo": "Atualizar refutacao/AGUB030.md e resolver RN-001 e RN-003",
+   "lido": [
+    "cbl/AGUB030.cbl:1-156"
+   ],
+   "duvidas": [
+    "Nenhuma"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:57:19Z",
+   "feito": "Atualizei refutacao/AGUB030.md com o hash atual c2f64c72e625 e mantive os vereditos sobre RN-001 e RN-003",
+   "proximo": "RN-001 e RN-003 voltam ao analista; rodar conferir 3",
+   "lido": [
+    "cbl/AGUB030.cbl:22-43",
+    "cbl/AGUB030.cbl:46-156"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:03:40Z",
+   "feito": "Atualizei refutacao/AGUB030.md; conferir 3 apontou RN-AGUB030-001 REFUTADA e RN-AGUB030-003 CORRIGIR",
+   "proximo": "Retornar ao analista as duas regras apontadas",
+   "lido": [
+    "cbl/AGUB030.cbl:22-156"
+   ],
+   "duvidas": []
+  }
+ ]
+}

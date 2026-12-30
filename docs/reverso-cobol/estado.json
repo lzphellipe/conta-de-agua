@@ -1,0 +1,94 @@
+{
+ "etapas": {
+  "0": {
+   "passou_em": "2026-12-30T00:29:22Z",
+   "digest": "fab8908602deb18598db8057dd682927298e98e5a00bbc5c59ff4bf545fecd06"
+  },
+  "1": {
+   "passou_em": "2026-12-30T00:30:41Z",
+   "digest": "fdead0253ea830595afbefa4f9453e5a31ff496e2a83c0d96f6122032b40c597"
+  },
+  "2": {
+   "passou_em": "2026-12-30T01:05:40Z",
+   "digest": "762ac04906a06026ebe8a30c8fec05e241a38030cae16e8c94f53e8d74d08815"
+  },
+  "3": {
+   "passou_em": "2026-12-30T01:06:51Z",
+   "digest": "3207eb77a60d9961c8dc8d2ada715ad9c1a49673fb4ebe01a4c736db21d9d4be"
+  },
+  "4": {
+   "passou_em": "2026-12-30T01:13:02Z",
+   "digest": "b91d489b63676739ea8be1caf7d6816165a94a563b31b3fa8798f5dce32f43b9"
+  },
+  "5": {
+   "passou_em": "2026-12-30T01:13:08Z",
+   "digest": "c50c26fd0be8dc3eee8e562c3bf4658703f12a6aedaca57d51b2c98d26349802"
+  },
+  "6": {
+   "passou_em": "2026-12-30T01:20:43Z",
+   "digest": "26c55eb1d20d497ded038653286b2d4c60ed7bedd1ad3a51721f72242faaa1e3"
+  },
+  "7": {
+   "passou_em": "2026-12-30T01:23:18Z",
+   "digest": "1dd0bc3656f2d523859f89c5fcfe539327390b97406ac747daf1864a5a626e77"
+  }
+ },
+ "tentativas": {},
+ "reaberturas": [
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe confirmou a reabertura para corrigir as regras apontadas pela refutacao",
+   "em": "2026-12-30T00:40:37Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe confirmou a reabertura para corrigir os novos pontos da refutacao",
+   "em": "2026-12-30T00:44:21Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe confirmou a reabertura continua das correcoes apontadas pela refutacao",
+   "em": "2026-12-30T00:46:59Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe confirmou a reabertura para corrigir RN-001 e RN-003 de AGUB030",
+   "em": "2026-12-30T00:50:29Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe autorizou a correcao final das regras RN-001 e RN-003 de AGUB030",
+   "em": "2026-12-30T00:55:23Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe autorizou tomar a melhor decisao para retirar o bloqueio e seguir a rodada",
+   "em": "2026-12-30T00:59:56Z",
+   "reprovacoes": 0
+  },
+  {
+   "etapa": 2,
+   "por": "Luiz Felipe",
+   "citacao": "Luiz Felipe autorizou corrigir o sentido literal do JCL e completar a regra de calculo",
+   "em": "2026-12-30T01:03:53Z",
+   "reprovacoes": 0
+  }
+ ],
+ "aprovacao": {
+  "por": "Luiz Felipe",
+  "citacao": "aprovar",
+  "em": "2026-12-30T01:13:05Z",
+  "digest": "ca7c96f5c4b64cbfec1be82992ecc60a8f9be5d50684600231172925e31e4c53"
+ }
+}

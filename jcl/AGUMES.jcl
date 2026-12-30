@@ -1,0 +1,10 @@
+//AGUMES   JOB (AGUA),'CONTA DE AGUA',CLASS=A,MSGCLASS=X
+//*-------------------------------------------------------------------
+//* MENSAL: EMITE AS FATURAS A PARTIR DAS LEITURAS DO MES
+//*-------------------------------------------------------------------
+//FATURAR  EXEC PGM=AGUB010
+//STEPLIB  DD DSN=AGU.LOADLIB,DISP=SHR
+//LEITURAS DD DSN=AGU.LEITURAS.MENSAL,DISP=SHR
+//REJEITOS DD DSN=AGU.REJEITOS.LEITURAS,DISP=(NEW,CATLG,DELETE),
+//            RECFM=FB,LRECL=80,SPACE=(TRK,(5,5))
+//SYSOUT   DD SYSOUT=*

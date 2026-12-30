@@ -1,0 +1,175 @@
+<section class="page-heading">
+  <p class="eyebrow">US-01</p>
+  <h1>Processar leituras e gerar faturas</h1>
+  <p>Informe a referência, as datas e as leituras do lote.</p>
+</section>
+
+<section class="panel" aria-labelledby="form-faturas-titulo">
+  <div class="panel-heading">
+    <div>
+      <h2 id="form-faturas-titulo">Dados do processamento</h2>
+      <p>Os registros de leitura são enviados para processamento em lote.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="processar()" [attr.aria-busy]="carregando">
+    <div class="form-grid">
+      <div class="field">
+        <label for="referencia">Referência</label>
+        <input
+          id="referencia"
+          type="month"
+          formControlName="referencia"
+          required
+          aria-describedby="referencia-ajuda"
+        />
+        <span id="referencia-ajuda" class="field-hint">aaaa-mm</span>
+      </div>
+      <div class="field">
+        <label for="vencimento">Vencimento</label>
+        <input id="vencimento" type="date" formControlName="vencimento" required />
+      </div>
+      <div class="field">
+        <label for="data-leitura">Data da leitura</label>
+        <input id="data-leitura" type="date" formControlName="dataLeitura" required />
+      </div>
+      <div class="field">
+        <label for="quantidade-trailer">Quantidade do trailer</label>
+        <input
+          id="quantidade-trailer"
+          type="number"
+          min="0"
+          step="1"
+          formControlName="quantidadeTrailer"
+        />
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h3>Leituras</h3>
+        <p>Identificação da ligação, leitura do medidor e ocorrência.</p>
+      </div>
+      <button class="button button-secondary" type="button" (click)="adicionarLeitura()">
+        Adicionar leitura
+      </button>
+    </div>
+
+    <div formArrayName="leituras" class="stack">
+      @for (leitura of leituras.controls; track $index; let indice = $index) {
+        <fieldset class="record-card" [formGroupName]="indice">
+          <legend>Leitura {{ indice + 1 }}</legend>
+          <div class="record-grid">
+            <div class="field">
+              <label [for]="'ligacao-' + indice">Ligação</label>
+              <input
+                [id]="'ligacao-' + indice"
+                type="number"
+                formControlName="ligacaoId"
+                required
+              />
+            </div>
+            <div class="field">
+              <label [for]="'medidor-' + indice">Leitura do medidor</label>
+              <input
+                [id]="'medidor-' + indice"
+                type="number"
+                min="0"
+                max="9999999"
+                step="1"
+                formControlName="leituraMedidor"
+                required
+              />
+            </div>
+            <div class="field">
+              <label [for]="'ocorrencia-' + indice">Ocorrência</label>
+              <select
+                [id]="'ocorrencia-' + indice"
+                formControlName="ocorrencia"
+                required
+              >
+                @for (ocorrencia of ocorrencias; track ocorrencia) {
+                  <option [value]="ocorrencia">{{ ocorrencia }}</option>
+                }
+              </select>
+            </div>
+            <div class="record-action">
+              <button
+                class="button button-quiet"
+                type="button"
+                (click)="removerLeitura(indice)"
+                [disabled]="leituras.length === 1"
+                [attr.aria-label]="'Remover leitura ' + (indice + 1)"
+              >
+                Remover
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      }
+    </div>
+
+    <div class="form-actions" aria-live="polite">
+      <button class="button button-primary" type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <span class="spinner" aria-hidden="true"></span>
+          Processando…
+        } @else {
+          Processar leituras
+        }
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (erro) {
+  <section class="feedback feedback-error" role="alert">
+    <span class="feedback-mark" aria-hidden="true">!</span>
+    <div>
+      <h2>Erro</h2>
+      <p>{{ erro }}</p>
+    </div>
+  </section>
+}
+
+@if (resultado; as resposta) {
+  <section class="panel result-panel" aria-labelledby="resultado-faturas-titulo" aria-live="polite">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">Resultado</p>
+        <h2 id="resultado-faturas-titulo">Processamento concluído</h2>
+      </div>
+      <span class="status-pill">Código {{ resposta.codigoRetorno }}</span>
+    </div>
+    <dl class="metric-grid">
+      <div><dt>Lidos</dt><dd>{{ resposta.lidos }}</dd></div>
+      <div><dt>Faturados</dt><dd>{{ resposta.faturados }}</dd></div>
+      <div><dt>Rejeitados</dt><dd>{{ resposta.rejeitados }}</dd></div>
+    </dl>
+    <div class="table-wrap">
+      <table>
+        <caption>Resultado por leitura</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ligação</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Consumo (m³)</th>
+            <th scope="col">Fatura</th>
+            <th scope="col">Mensagem</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of resposta.resultados; track $index) {
+            <tr>
+              <td>{{ item.ligacaoId }}</td>
+              <td>{{ item.faturada ? 'Faturada' : 'Rejeitada' }}</td>
+              <td>{{ item.consumoM3 ?? '—' }}</td>
+              <td class="id-cell">{{ item.faturaId ?? '—' }}</td>
+              <td>{{ item.mensagem ?? '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

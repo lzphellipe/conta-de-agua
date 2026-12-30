@@ -1,0 +1,67 @@
+<section class="page-heading">
+  <p class="eyebrow">US-02</p>
+  <h1>Calcular tarifas</h1>
+  <p>Calcule água, esgoto e total para a categoria e o consumo informados.</p>
+</section>
+
+<section class="panel panel-narrow" aria-labelledby="form-tarifas-titulo">
+  <div class="panel-heading">
+    <div>
+      <h2 id="form-tarifas-titulo">Dados para cálculo</h2>
+      <p>O cálculo é realizado pela API sem persistência.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="calcular()" [attr.aria-busy]="carregando">
+    <div class="form-grid">
+      <div class="field">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" formControlName="categoria" required>
+          @for (categoria of categorias; track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="consumo">Consumo (m³)</label>
+        <input id="consumo" type="number" step="1" formControlName="consumoM3" required />
+      </div>
+      <div class="field field-checkbox">
+        <input id="possui-esgoto" type="checkbox" formControlName="possuiEsgoto" />
+        <label for="possui-esgoto">Possui esgoto</label>
+      </div>
+    </div>
+
+    <div class="form-actions" aria-live="polite">
+      <button class="button button-primary" type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <span class="spinner" aria-hidden="true"></span>
+          Calculando…
+        } @else {
+          Calcular tarifa
+        }
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (erro) {
+  <section class="feedback feedback-error" role="alert">
+    <span class="feedback-mark" aria-hidden="true">!</span>
+    <div><h2>Erro</h2><p>{{ erro }}</p></div>
+  </section>
+}
+
+@if (resultado; as resposta) {
+  <section class="panel panel-narrow result-panel" aria-labelledby="resultado-tarifa-titulo" aria-live="polite">
+    <div class="panel-heading">
+      <div><p class="eyebrow">Resultado</p><h2 id="resultado-tarifa-titulo">Cálculo concluído</h2></div>
+      <span class="status-pill">Código {{ resposta.codigoRetorno }}</span>
+    </div>
+    <dl class="metric-grid metric-grid-three">
+      <div><dt>Água</dt><dd>{{ resposta.valorAgua | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+      <div><dt>Esgoto</dt><dd>{{ resposta.valorEsgoto | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+      <div><dt>Total</dt><dd>{{ resposta.valorTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+    </dl>
+  </section>
+}

@@ -1,0 +1,14 @@
+# Refutação — AGUB030
+
+- **Regras sha256:** `f88da37a1e9da588fd88a817a0f01e6a0ad2399bb18c19be34428d33db015706`
+- **Contexto limpo:** sim
+- **Descartes:** reli o único descarte, `ARQ-AGUB040-51`, e o motivo se sustenta para AGUB040: o `READ` obtém o próximo registro, mas não contém outra decisão de negócio em AGUB030. Não há fato descartado próprio de AGUB030.
+- **Regras que faltam:** nenhuma. Conferi integralmente os parágrafos `0000-PRINCIPAL` a `9000-ABORTAR` (`cbl/AGUB030.cbl:46-156`), os cursores (`:22-43`), o copybook da fatura (`dclgen/AGUFATU.cpy:27-29`), o JCL (`jcl/AGUDIA.jcl:11-14`) e as decisões fechadas DEC-009 e DEC-010.
+
+| RN | Veredito | Tentativa | Motivo |
+| --- | --- | --- | --- |
+| RN-AGUB030-001 | CONFIRMADA | Testei o sentido do comparador JCL, o limite de retorno 8 e todos os caminhos de entrada, sucesso e falha no programa. | A regra atual está correta: em `jcl/AGUDIA.jcl:11`, `COND=(8,LT,BAIXA)` ignora ENCARGOS apenas quando `8 < retorno(BAIXA)`, isto é, retorno maior que 8. Com retorno 8 o passo não é ignorado. No programa, `cbl/AGUB030.cbl:47-56` trata somente espaços como entrada inválida; em caso contrário executa os dois processamentos e COMMIT, e DEC-009 limita corretamente a afirmação sobre confirmação. |
+| RN-AGUB030-002 | CONFIRMADA | Tentei inverter o operador de vencimento, ampliar as situações elegíveis e localizar outra entrada ao processamento. | `cbl/AGUB030.cbl:22-31` confirma `IN ('A','V')`, vencimento estritamente anterior à data e ordenação por ligação/referência. `:58-84` abre o cursor, lê até SQLCODE 100 e aborta em falha de abertura ou leitura; nenhuma rota muda esses predicados. |
+| RN-AGUB030-003 | CONFIRMADA | Segui FETCH, cálculos, UPDATE e contador, conferindo PIC, arredondamento, SQLCODE e DEC-010. | A regra cobre corretamente a base, a multa somente para situação `A`, a preservação da multa buscada para `V`, juros e total sem `ROUNDED`, os destinos `PIC S9(7)V99 COMP-3`, a ausência de `ON SIZE ERROR`, o UPDATE emitido e o incremento após SQLCODE 0. DEC-010 impede corretamente afirmar o valor efetivamente persistido. |
+| RN-AGUB030-004 | CONFIRMADA | Tentei alterar os operadores de atraso e quantidade mínima e verifiquei junção, agrupamento e final de leitura. | `cbl/AGUB030.cbl:32-43` exige fatura `V`, atraso estritamente maior que 30 dias, ligação `A`, categoria diferente de `S` e `HAVING COUNT(*) >= 2`. `:113-138` trata abertura/leitura; SQLCODE 100 encerra e outros erros abortam. |
+| RN-AGUB030-005 | CONFIRMADA | Acompanhei a ligação até UPDATE, chamada e contador e procurei testes intermediários. | `cbl/AGUB030.cbl:140-149` atualiza situação para `C` pela ligação, chama `AGUX900` com ligação e data e incrementa o contador. Não há SQLCODE do UPDATE nem resultado da chamada testado antes do incremento; a regra afirma somente esse comportamento observado e não atribui ao módulo efeito interno não demonstrado. |

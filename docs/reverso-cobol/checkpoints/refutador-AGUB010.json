@@ -1,0 +1,104 @@
+{
+ "nota": {
+  "em": "2026-12-30T00:50:10Z",
+  "feito": "refutacao/AGUB010.md atualizada com hash 46a11065360404c082c7dd1254ae543dc665706e535bb2c94303b4c5f1a33627; 15 regras confirmadas e os descartes releitos",
+  "proximo": "Executar conferir 3 --raiz docs/reverso-cobol --programa AGUB010 e confirmar resultado",
+  "lido": [
+   "cbl/AGUB010.cbl:1-242",
+   "cpy/AGULEIT.cpy:1-21",
+   "cpy/AGUREJE.cpy:1-9",
+   "cpy/AGUCALC.cpy:1-16"
+  ],
+  "duvidas": [
+   "Nenhuma regra refutada; ressalvas numericas permanecem cobertas por DEC-011 e outras por decisoes indicadas"
+  ],
+  "marcas": {
+   "entrega": "abc84e3ea4c2729353f55abda3612893cae4a27dd575fc42b430d02a7e49a4fc",
+   "entrada": "0b3f9cca0441df306f3e681548643c66087807706639da4aa6dae8d2c6c5661e",
+   "fonte": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631"
+  }
+ },
+ "medido": {
+  "em": "2026-12-30T00:50:12Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "abc84e3ea4c2729353f55abda3612893cae4a27dd575fc42b430d02a7e49a4fc",
+   "entrada": "0b3f9cca0441df306f3e681548643c66087807706639da4aa6dae8d2c6c5661e",
+   "fonte": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:35:18Z",
+   "feito": "Ataques preliminares nas RN-AGUB010-001 a RN-AGUB010-012; checagem inicial de descartes e omissões",
+   "proximo": "escrever refutacao/AGUB010.md com CORRIGIR em RN-006 e RN-012 e comportamento omitido; depois conferir 3",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242"
+   ],
+   "duvidas": [
+    "Conversão de AVG decimal para host S9(9) COMP: confirmar efeito exato do DB2 antes de descrever truncamento"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:35:50Z",
+   "feito": "refutacao/AGUB010.md gravada; conferir 3 apontou RN-AGUB010-006 e RN-AGUB010-012 como CORRIGIR",
+   "proximo": "analista corrigir RN-006 e RN-012 e cobrir registro não-detalhe processado, erro de READ e falta de tratamento de COMMIT/CLOSE; depois repetir conferir 3",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242"
+   ],
+   "duvidas": [
+    "Conversão DB2 de AVG para host integral: arredondamento específico não afirmado"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:43:14Z",
+   "feito": "Revisão atual: releitura de regras, fatos, fonte e copybook AGULEIT; descartes sem entrada AGUB010",
+   "proximo": "Atualizar refutacao/AGUB010.md com hash atual e decidir 013-015, depois conferir 3",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242"
+   ],
+   "duvidas": [
+    "Conversão DB2 AVG para PIC S9(9) COMP permanece sem resposta específica"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:43:41Z",
+   "feito": "Nova revisão de refutacao/AGUB010.md gravada contra o hash e9062e952a4d1d6877363c688a805deb7a3adcce9ab5c95370d969e3d9c6d8b2; todas as 15 regras receberam veredito",
+   "proximo": "Executar conferir 3; entregar CORRIGIR 006 e 012 ao analista",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242"
+   ],
+   "duvidas": [
+    "Conversão DB2 AVG para PIC S9(9) COMP permanece sem resposta específica"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:46:46Z",
+   "feito": "Revisao completa das 15 regras e verificacao dos descarte aplicavel a AGUB010",
+   "proximo": "Executar conferir 3; devolver CORRIGIR 006 ao analista",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242",
+    "cpy/AGULEIT.cpy:1-21",
+    "cpy/AGUREJE.cpy:1-9",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "Nao ha decisao fechada para arredondamento da media e conversao para PIC inteiro"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:49:47Z",
+   "feito": "Releitura das regras, fatos, fonte cbl/AGUB010.cbl e copybooks AGULEIT/AGUREJE/AGUCALC; conferi o descarte AGUB040-51 como fora deste programa",
+   "proximo": "Atualizar refutacao/AGUB010.md contra hash 46a110... e conferir 3",
+   "lido": [
+    "cbl/AGUB010.cbl:1-242",
+    "cpy/AGULEIT.cpy:1-21",
+    "cpy/AGUREJE.cpy:1-9",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "O resultado exato de AVG para WS-MEDIA depende de ambiente e esta coberto por DEC-011"
+   ]
+  }
+ ]
+}

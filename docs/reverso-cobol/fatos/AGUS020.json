@@ -1,0 +1,272 @@
+{
+ "programa": "AGUS020",
+ "arquivo": "cbl/AGUS020.cbl",
+ "linhas": 63,
+ "sha256": "187f4dc02d0df1c674cd79934132379ca26ef2d25418fe99f7f7aeb717907f38",
+ "tipo": "cobol",
+ "program_id": "AGUS020",
+ "paragrafos": [
+  {
+   "nome": "0000-PRINCIPAL",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 14,
+   "fim": 30
+  },
+  {
+   "nome": "1000-RESIDENCIAL",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 31,
+   "fim": 49
+  },
+  {
+   "nome": "2000-COMERCIAL",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 50,
+   "fim": 57
+  },
+  {
+   "nome": "3000-TOTALIZAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 58,
+   "fim": 63
+  }
+ ],
+ "fatos": [
+  {
+   "tipo": "COPY",
+   "inicio": 9,
+   "fim": 9,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUTARI",
+   "id": "COPY-AGUS020-9"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 12,
+   "fim": 12,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUCALC",
+   "id": "COPY-AGUS020-12"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 17,
+   "fim": 17,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "EVALUATE",
+   "texto": "TRUE",
+   "tecnico": "seletor; contam os WHEN",
+   "id": "COND-AGUS020-17"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 18,
+   "fim": 18,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "WHEN",
+   "texto": "CAL-RESIDENCIAL",
+   "id": "COND-AGUS020-18"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 19,
+   "fim": 19,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "WHEN",
+   "texto": "CAL-SOCIAL",
+   "id": "COND-AGUS020-19"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 20,
+   "fim": 20,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "1000-RESIDENCIAL",
+   "id": "PERFORM-AGUS020-20"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 21,
+   "fim": 21,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "WHEN",
+   "texto": "CAL-COMERCIAL",
+   "id": "COND-AGUS020-21"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 22,
+   "fim": 22,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "2000-COMERCIAL",
+   "id": "PERFORM-AGUS020-22"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 23,
+   "fim": 23,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "WHEN",
+   "texto": "OTHER",
+   "id": "COND-AGUS020-23"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 24,
+   "fim": 24,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "CAL-RETORNO",
+   "texto": "CAL-RETORNO = 8",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUS020-24"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 26,
+   "fim": 26,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "IF",
+   "texto": "CAL-RETORNO = 0",
+   "id": "COND-AGUS020-26"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 27,
+   "fim": 27,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "3000-TOTALIZAR",
+   "id": "PERFORM-AGUS020-27"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 33,
+   "fim": 33,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "IF",
+   "texto": "CAL-CONSUMO > TAR-FAIXA-MEDIA",
+   "id": "COND-AGUS020-33"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 34,
+   "fim": 34,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "COMPUTE",
+   "texto": "WS-EXCEDENTE = CAL-CONSUMO - TAR-FAIXA-MEDIA",
+   "id": "CALC-AGUS020-34"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 35,
+   "fim": 38,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-AGUA = CAL-VL-AGUA + (TAR-FAIXA-MEDIA - TAR-FAIXA-MINIMA) * TAR-RES-MEDIA + WS-EXCEDENTE * TAR-RES-ALTA",
+   "id": "CALC-AGUS020-35"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 40,
+   "fim": 40,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "IF",
+   "texto": "CAL-CONSUMO > TAR-FAIXA-MINIMA",
+   "id": "COND-AGUS020-40"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 41,
+   "fim": 41,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "COMPUTE",
+   "texto": "WS-EXCEDENTE = CAL-CONSUMO - TAR-FAIXA-MINIMA",
+   "id": "CALC-AGUS020-41"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 42,
+   "fim": 43,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-AGUA = CAL-VL-AGUA + WS-EXCEDENTE * TAR-RES-MEDIA",
+   "id": "CALC-AGUS020-42"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 46,
+   "fim": 46,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "IF",
+   "texto": "CAL-SOCIAL AND CAL-CONSUMO NOT > TAR-FAIXA-MEDIA",
+   "id": "COND-AGUS020-46"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 47,
+   "fim": 47,
+   "paragrafo": "1000-RESIDENCIAL",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-AGUA = CAL-VL-AGUA * TAR-DESC-SOCIAL",
+   "id": "CALC-AGUS020-47"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 52,
+   "fim": 52,
+   "paragrafo": "2000-COMERCIAL",
+   "verbo": "IF",
+   "texto": "CAL-CONSUMO > TAR-FAIXA-MINIMA",
+   "id": "COND-AGUS020-52"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 53,
+   "fim": 53,
+   "paragrafo": "2000-COMERCIAL",
+   "verbo": "COMPUTE",
+   "texto": "WS-EXCEDENTE = CAL-CONSUMO - TAR-FAIXA-MINIMA",
+   "id": "CALC-AGUS020-53"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 54,
+   "fim": 55,
+   "paragrafo": "2000-COMERCIAL",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-AGUA = CAL-VL-AGUA + WS-EXCEDENTE * TAR-COM-EXCEDENTE",
+   "id": "CALC-AGUS020-54"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 59,
+   "fim": 59,
+   "paragrafo": "3000-TOTALIZAR",
+   "verbo": "IF",
+   "texto": "CAL-TEM-ESGOTO = 'S'",
+   "id": "COND-AGUS020-59"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 60,
+   "fim": 61,
+   "paragrafo": "3000-TOTALIZAR",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-ESGOTO ROUNDED = CAL-VL-AGUA * TAR-PERC-ESGOTO",
+   "id": "CALC-AGUS020-60"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 63,
+   "fim": 63,
+   "paragrafo": "3000-TOTALIZAR",
+   "verbo": "COMPUTE",
+   "texto": "CAL-VL-TOTAL = CAL-VL-AGUA + CAL-VL-ESGOTO",
+   "id": "CALC-AGUS020-63"
+  }
+ ],
+ "problemas": []
+}

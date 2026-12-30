@@ -1,0 +1,27 @@
+{
+ "medido": {
+  "em": "2026-12-30T00:43:59Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "505b3c4edde71a1aade4b6f908267f854fdbe014d3eaf50b65446bbb236a7b3d",
+   "entrada": "aadbf065c95bb7e1652ed39e04769fa176cc630011ab218488cbd00f1dcc0ea8",
+   "fonte": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd"
+  }
+ },
+ "nota": {
+  "em": "2026-12-30T00:43:57Z",
+  "feito": "Reexaminei todas as RN-AGUB040-001 a RN-AGUB040-006, fatos, copybooks e JCL e gravei as tentativas em refutacao/AGUB040.md",
+  "proximo": "Rodar conferir 3 e validar que só restam confirmações ou confirmar/refutar o resultado",
+  "lido": [
+   "cbl/AGUB040.cbl:37-142"
+  ],
+  "duvidas": [
+   "Nenhuma; verificações concluídas sem divergência das regras atuais"
+  ],
+  "marcas": {
+   "entrega": "505b3c4edde71a1aade4b6f908267f854fdbe014d3eaf50b65446bbb236a7b3d",
+   "entrada": "aadbf065c95bb7e1652ed39e04769fa176cc630011ab218488cbd00f1dcc0ea8",
+   "fonte": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd"
+  }
+ }
+}

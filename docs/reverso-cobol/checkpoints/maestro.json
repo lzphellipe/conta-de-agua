@@ -1,0 +1,40 @@
+{
+ "nota": {
+  "em": "2026-12-30T01:23:21Z",
+  "feito": "Etapas 0 a 7 concluidas; 5 historias e paridade de 33 regras aprovadas pela ferramenta",
+  "proximo": "Entregar historias ao usuario e aguardar proxima decisao",
+  "lido": [],
+  "duvidas": [],
+  "marcas": {}
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:29:19Z",
+   "feito": "Escopo definido para documentar o processo de conta de agua e autorizado por Luiz Felipe",
+   "proximo": "Conferir e travar a etapa 0",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:30:45Z",
+   "feito": "Etapas 0 e 1 passaram; extraidos fatos de 4 programas",
+   "proximo": "Despachar analistas por programa na etapa 2",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:06:54Z",
+   "feito": "Etapas 0 a 3 passaram; regras refutadas e confirmadas em 4 programas",
+   "proximo": "Despachar agente de dados para o de-para da etapa 4",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:13:11Z",
+   "feito": "Etapas 0 a 5 aprovadas; AS-IS aprovado por Luiz Felipe",
+   "proximo": "Encerrar a rodada no AS-IS; nao iniciar historias sem pedido explicito",
+   "lido": [],
+   "duvidas": []
+  }
+ ]
+}

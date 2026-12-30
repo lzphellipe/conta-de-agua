@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: conta-de-agua-backend
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+server:
+  error:
+    include-message: never

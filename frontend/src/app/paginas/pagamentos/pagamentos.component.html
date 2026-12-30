@@ -1,0 +1,133 @@
+<section class="page-heading">
+  <p class="eyebrow">US-05</p>
+  <h1>Baixar pagamentos</h1>
+  <p>Informe os pagamentos para validação e baixa das faturas.</p>
+</section>
+
+<section class="panel" aria-labelledby="form-pagamentos-titulo">
+  <div class="panel-heading">
+    <div>
+      <h2 id="form-pagamentos-titulo">Pagamentos do lote</h2>
+      <p>Inclua a ligação, a referência, o valor e a data de pagamento.</p>
+    </div>
+    <button class="button button-secondary" type="button" (click)="adicionarPagamento()">
+      Adicionar pagamento
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="baixar()" [attr.aria-busy]="carregando">
+    <div formArrayName="pagamentos" class="stack">
+      @for (pagamento of pagamentos.controls; track $index; let indice = $index) {
+        <fieldset class="record-card" [formGroupName]="indice">
+          <legend>Pagamento {{ indice + 1 }}</legend>
+          <div class="record-grid">
+            <div class="field">
+              <label [for]="'pagamento-ligacao-' + indice">Ligação</label>
+              <input
+                [id]="'pagamento-ligacao-' + indice"
+                type="number"
+                formControlName="ligacaoId"
+                required
+              />
+            </div>
+            <div class="field">
+              <label [for]="'pagamento-referencia-' + indice">Referência</label>
+              <input
+                [id]="'pagamento-referencia-' + indice"
+                type="month"
+                formControlName="referencia"
+                required
+              />
+            </div>
+            <div class="field">
+              <label [for]="'pagamento-valor-' + indice">Valor</label>
+              <input
+                [id]="'pagamento-valor-' + indice"
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="valor"
+                required
+              />
+            </div>
+            <div class="field">
+              <label [for]="'pagamento-data-' + indice">Data do pagamento</label>
+              <input
+                [id]="'pagamento-data-' + indice"
+                type="date"
+                formControlName="dataPagamento"
+                required
+              />
+            </div>
+            <div class="record-action">
+              <button
+                class="button button-quiet"
+                type="button"
+                (click)="removerPagamento(indice)"
+                [disabled]="pagamentos.length === 1"
+                [attr.aria-label]="'Remover pagamento ' + (indice + 1)"
+              >
+                Remover
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      }
+    </div>
+    <div class="form-actions" aria-live="polite">
+      <button class="button button-primary" type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <span class="spinner" aria-hidden="true"></span>
+          Processando…
+        } @else {
+          Baixar pagamentos
+        }
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (erro) {
+  <section class="feedback feedback-error" role="alert">
+    <span class="feedback-mark" aria-hidden="true">!</span>
+    <div><h2>Erro</h2><p>{{ erro }}</p></div>
+  </section>
+}
+
+@if (resultado; as resposta) {
+  <section class="panel result-panel" aria-labelledby="resultado-pagamentos-titulo" aria-live="polite">
+    <div class="panel-heading">
+      <div><p class="eyebrow">Resultado</p><h2 id="resultado-pagamentos-titulo">Lote concluído</h2></div>
+    </div>
+    <dl class="metric-grid">
+      <div><dt>Pagamentos lidos</dt><dd>{{ resposta.pagamentosLidos }}</dd></div>
+      <div><dt>Baixados</dt><dd>{{ resposta.baixados }}</dd></div>
+      <div><dt>Rejeitados</dt><dd>{{ resposta.rejeitados }}</dd></div>
+    </dl>
+    <div class="table-wrap">
+      <table>
+        <caption>Resultado por pagamento</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ligação</th>
+            <th scope="col">Referência</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Fatura</th>
+            <th scope="col">Mensagem</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of resposta.resultados; track $index) {
+            <tr>
+              <td>{{ item.ligacaoId }}</td>
+              <td>{{ item.referencia }}</td>
+              <td>{{ item.baixado ? 'Baixado' : 'Rejeitado' }}</td>
+              <td class="id-cell">{{ item.faturaId ?? '—' }}</td>
+              <td>{{ item.mensagem ?? '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

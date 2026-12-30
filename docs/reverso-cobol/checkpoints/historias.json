@@ -1,0 +1,30 @@
+{
+ "medido": {
+  "em": "2026-12-30T01:20:38Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "26c55eb1d20d497ded038653286b2d4c60ed7bedd1ad3a51721f72242faaa1e3",
+   "entrada": "c50c26fd0be8dc3eee8e562c3bf4658703f12a6aedaca57d51b2c98d26349802"
+  }
+ },
+ "nota": {
+  "em": "2026-12-30T01:20:26Z",
+  "feito": "US-01 a US-05; 10 arquivos user_story.md/technical_spec.md; conferir 6 = 0",
+  "proximo": "Etapa 7 paridade não iniciada, conforme pedido",
+  "lido": [],
+  "duvidas": [],
+  "marcas": {
+   "entrega": "26c55eb1d20d497ded038653286b2d4c60ed7bedd1ad3a51721f72242faaa1e3",
+   "entrada": "c50c26fd0be8dc3eee8e562c3bf4658703f12a6aedaca57d51b2c98d26349802"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T01:20:06Z",
+   "feito": "US-01 a US-05; 10 arquivos user_story.md/technical_spec.md; conferir 6 = 0",
+   "proximo": "Etapa 7 paridade não iniciada, conforme pedido",
+   "lido": [],
+   "duvidas": []
+  }
+ ]
+}

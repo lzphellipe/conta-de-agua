@@ -1,0 +1,184 @@
+{
+ "nota": {
+  "em": "2026-12-30T00:47:33Z",
+  "feito": "RN-AGUB010-006 corrigida: retirada de afirmações sobre arredondamento e overflow; criada DEC-011 para conversão da média e capacidade de WS-MEDIA",
+  "proximo": "Rodar conferir 2 até zero e revisar pendências literais",
+  "lido": [
+   "cbl/AGUB010.cbl:134-152",
+   "cbl/AGUB010.cbl:37-38"
+  ],
+  "duvidas": [
+   "Nenhuma; DEC-011 registra a conversão/overflow da média como decisão aberta"
+  ],
+  "marcas": {
+   "entrega": "0b3f9cca0441df306f3e681548643c66087807706639da4aa6dae8d2c6c5661e",
+   "entrada": null,
+   "fonte": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:32:00Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-003: abertura, controle de trailer e busca de ligação",
+   "proximo": "escrever regras de apuração de consumo, estimativa e cálculo; cobrir fatos das linhas 118-160",
+   "lido": [
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:95-149",
+    "cbl/AGUB010.cbl:158-160",
+    "cpy/AGULEIT.cpy:1-25",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "Detalhes de cálculo da tarifa dependem do módulo AGUS020, que não foi lido conforme o escopo; verificar lacunas com DEC"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:32:28Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-006: início, fluxo, elegibilidade, consumo e estimativa",
+   "proximo": "escrever regras de chamada de tarifa, fatura, atualização, rejeição e aborto; depois descartar fatos não-regra e abrir DEC para lacunas",
+   "lido": [
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:95-160",
+    "cbl/AGUB010.cbl:158-160",
+    "cbl/AGUB010.cbl:211-241",
+    "cpy/AGULEIT.cpy:1-25",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "Cálculo tarifário ocorre em AGUS020 não analisado; além disso, UPDATE não verifica quantidade de linhas afetadas"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:32:41Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-009: fluxo, consumo, cálculo, gravação e atualização",
+   "proximo": "cobrir registro de rejeição e aborto global; abrir DEC para AGUS020 e ausência de conferência de linhas atualizadas; descartar fatos técnicos restantes",
+   "lido": [
+    "cbl/AGUB010.cbl:153-208",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "AGUS020 não analisado; UPDATE valida SQLCODE, mas não confirma se alguma ligação foi atualizada"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:32:57Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-012: todas as regras rascunhadas",
+   "proximo": "abrir decisões das lacunas observadas, descartar fatos não-regra e rodar conferir 2 até zero",
+   "lido": [
+    "cbl/AGUB010.cbl:211-241",
+    "cbl/AGUB010.cbl:49-89"
+   ],
+   "duvidas": [
+    "Detalhes de AGUS020; contagem de linhas alteradas e status de WRITE não são verificados"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:33:28Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-012; abertas DEC-005 a DEC-007",
+   "proximo": "rodar conferir 2; descartar fatos críticos que não formam regra e corrigir a entrega até zero",
+   "lido": [
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:95-160",
+    "cbl/AGUB010.cbl:158-208",
+    "cbl/AGUB010.cbl:211-241",
+    "cpy/AGULEIT.cpy:1-25",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "Detalhes de AGUS020; destino esperado para UPDATE sem linha afetada; tratamento desejado para falha de WRITE REJEITOS"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:33:58Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-012; DEC-005 a DEC-007 abertas; conferir 2 sem problemas; nenhuma lacuna factual restante",
+   "proximo": "entregar regras/AGUB010.md ao maestro",
+   "lido": [
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:95-160",
+    "cbl/AGUB010.cbl:153-208",
+    "cbl/AGUB010.cbl:211-241",
+    "cpy/AGULEIT.cpy:1-25",
+    "cpy/AGUCALC.cpy:1-16"
+   ],
+   "duvidas": [
+    "AGUS020 não analisado; comportamento esperado para UPDATE sem linhas alteradas e falha de WRITE são DEC abertas"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:41:53Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-013; RN-006 e RN-012 corrigidas e RN-013 cobre o tipo de registro",
+   "proximo": "Adicionar regras para READ com status não EOF e falhas não verificadas de COMMIT/CLOSE; depois conferir 2",
+   "lido": [
+    "cbl/AGUB010.cbl:1-45",
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:134-152",
+    "cbl/AGUB010.cbl:221-241",
+    "cpy/AGULEIT.cpy:1-25"
+   ],
+   "duvidas": [
+    "Nenhuma pendência factual; não presumir conversão de AVG fracionária"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:42:03Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-015; RN-006 e RN-012 corrigidas; RN-013 a RN-015 cobrem omissões do refutador",
+   "proximo": "Rodar conferir 2 --programa AGUB010 até zero; registrar ENTREGAR",
+   "lido": [
+    "cbl/AGUB010.cbl:1-45",
+    "cbl/AGUB010.cbl:49-89",
+    "cbl/AGUB010.cbl:134-152",
+    "cbl/AGUB010.cbl:221-241",
+    "cpy/AGULEIT.cpy:1-25"
+   ],
+   "duvidas": [
+    "Conversão DB2 de média fracionária não determinada pelo fonte; regra não assume arredondamento"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:42:19Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-015; ajustes literais de trechos verificados na conferência",
+   "proximo": "Reexecutar conferir 2 até zero e registrar entrega",
+   "lido": [
+    "cbl/AGUB010.cbl:48-52",
+    "cbl/AGUB010.cbl:69-74",
+    "cbl/AGUB010.cbl:230-235"
+   ],
+   "duvidas": [
+    "Conversão DB2 de média fracionária não determinada pelo fonte; regra não assume arredondamento"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:42:28Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-015; trechos literais e faixas ajustados",
+   "proximo": "Rodar conferir 2 até zero e registrar ENTREGAR",
+   "lido": [
+    "cbl/AGUB010.cbl:48-50"
+   ],
+   "duvidas": [
+    "Conversão DB2 de média fracionária não determinada pelo fonte; regra não assume arredondamento"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:45:15Z",
+   "feito": "RN-AGUB010-006: conversão da média limitada ao provado e DEC-008 citada; RN-AGUB010-012: contadores corrigidos com leitura impedida e registros não-trailer",
+   "proximo": "Rodar conferir 2, ajustar pendências literais se houver, registrar ENTREGAR",
+   "lido": [
+    "cbl/AGUB010.cbl:134-152",
+    "cbl/AGUB010.cbl:195-208",
+    "cbl/AGUB010.cbl:211-235"
+   ],
+   "duvidas": [
+    "Arredondamento da média e overflow não são determinados pelo fonte; preservados em DEC-008"
+   ]
+  }
+ ],
+ "medido": {
+  "em": "2026-12-30T00:47:36Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "0b3f9cca0441df306f3e681548643c66087807706639da4aa6dae8d2c6c5661e",
+   "entrada": null,
+   "fonte": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631"
+  }
+ }
+}

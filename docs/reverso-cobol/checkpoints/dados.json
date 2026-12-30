@@ -1,0 +1,23 @@
+{
+ "medido": {
+  "em": "2026-12-30T01:12:59Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "b91d489b63676739ea8be1caf7d6816165a94a563b31b3fa8798f5dce32f43b9",
+   "entrada": "3207eb77a60d9961c8dc8d2ada715ad9c1a49673fb4ebe01a4c736db21d9d4be"
+  }
+ },
+ "nota": {
+  "em": "2026-12-30T01:12:01Z",
+  "feito": "De-para atualizado; DEC-012 a DEC-015 abertas",
+  "proximo": "aguardar decisão do responsável para destinos pendentes",
+  "lido": [],
+  "duvidas": [
+   "Os insumos não definem destino para IN_LEITURA, REG-REJEITO, fatura.id ou fatura.canal_envio"
+  ],
+  "marcas": {
+   "entrega": "b91d489b63676739ea8be1caf7d6816165a94a563b31b3fa8798f5dce32f43b9",
+   "entrada": "3207eb77a60d9961c8dc8d2ada715ad9c1a49673fb4ebe01a4c736db21d9d4be"
+  }
+ }
+}

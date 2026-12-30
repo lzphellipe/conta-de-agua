@@ -1,0 +1,1020 @@
+{
+ "programa": "AGUB010",
+ "arquivo": "cbl/AGUB010.cbl",
+ "linhas": 242,
+ "sha256": "bed7bd7f320033ba3db20eaa63179643a63899a2170911b1c6932d25a6554631",
+ "tipo": "cobol",
+ "program_id": "AGUB010",
+ "paragrafos": [
+  {
+   "nome": "0000-PRINCIPAL",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 46,
+   "fim": 52
+  },
+  {
+   "nome": "1000-INICIO",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 53,
+   "fim": 68
+  },
+  {
+   "nome": "1100-LER",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 69,
+   "fim": 73
+  },
+  {
+   "nome": "2000-TRATAR-LEITURA",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 74,
+   "fim": 92
+  },
+  {
+   "nome": "2100-BUSCAR-LIGACAO",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 93,
+   "fim": 116
+  },
+  {
+   "nome": "2200-APURAR-CONSUMO",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 117,
+   "fim": 132
+  },
+  {
+   "nome": "2210-ESTIMAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 133,
+   "fim": 153
+  },
+  {
+   "nome": "2300-CALCULAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 154,
+   "fim": 163
+  },
+  {
+   "nome": "2400-GRAVAR-FATURA",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 164,
+   "fim": 193
+  },
+  {
+   "nome": "2500-ATUALIZAR-LIGACAO",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 194,
+   "fim": 209
+  },
+  {
+   "nome": "2900-REJEITAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 210,
+   "fim": 219
+  },
+  {
+   "nome": "3000-FIM",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 220,
+   "fim": 236
+  },
+  {
+   "nome": "9000-ABORTAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 237,
+   "fim": 242
+  }
+ ],
+ "fatos": [
+  {
+   "tipo": "SQL",
+   "inicio": 42,
+   "fim": 42,
+   "paragrafo": "DATA-DIVISION",
+   "verbo": "INCLUDE",
+   "texto": "INCLUDE SQLCA",
+   "tabelas": [],
+   "membro": "SQLCA",
+   "id": "SQL-AGUB010-42"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 43,
+   "fim": 43,
+   "paragrafo": "DATA-DIVISION",
+   "verbo": "INCLUDE",
+   "texto": "INCLUDE AGULIGA",
+   "tabelas": [],
+   "membro": "AGULIGA",
+   "id": "SQL-AGUB010-43"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 44,
+   "fim": 44,
+   "paragrafo": "DATA-DIVISION",
+   "verbo": "INCLUDE",
+   "texto": "INCLUDE AGUFATU",
+   "tabelas": [],
+   "membro": "AGUFATU",
+   "id": "SQL-AGUB010-44"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 95,
+   "fim": 102,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "SELECT",
+   "texto": "SELECT CD_CATEGORIA, CD_SITUACAO, IN_ESGOTO, NR_ULT_LEITURA INTO :LIG-CATEGORIA, :LIG-SITUACAO, :LIG-ESGOTO, :LIG-ULT-LEITURA FROM AGU.AGU_LIGACAO WHERE NR_LIGACAO = :LIG-LIGACAO",
+   "tabelas": [
+    "AGU_LIGACAO"
+   ],
+   "condicao": "NR_LIGACAO = :LIG-LIGACAO",
+   "id": "SQL-AGUB010-95"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 136,
+   "fim": 143,
+   "paragrafo": "2210-ESTIMAR",
+   "verbo": "SELECT",
+   "texto": "SELECT COALESCE(AVG(QT_CONSUMO), 0) INTO :WS-MEDIA FROM AGU.AGU_FATURA WHERE NR_LIGACAO = :LIG-LIGACAO AND IN_LEITURA = 'R' AND AA_MM_REF >= :WS-REF-INICIAL",
+   "tabelas": [
+    "AGU_FATURA"
+   ],
+   "condicao": "NR_LIGACAO = :LIG-LIGACAO AND IN_LEITURA = 'R' AND AA_MM_REF >= :WS-REF-INICIAL",
+   "id": "SQL-AGUB010-136"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 172,
+   "fim": 182,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "verbo": "INSERT",
+   "texto": "INSERT INTO AGU.AGU_FATURA ( NR_LIGACAO, AA_MM_REF, DT_VENCIMENTO, QT_CONSUMO, IN_LEITURA, VL_AGUA, VL_ESGOTO, VL_MULTA, VL_JUROS, VL_TOTAL, CD_SITUACAO ) VALUES ( :FAT-LIGACAO, :FAT-REFERENCIA, :FAT-VENCIMENTO, :FAT-CONSUMO, :FAT-TIPO-LEITURA, :FAT-VL-AGUA, :FAT-VL-ESGOTO, 0, 0, :FAT-VL-TOTAL, :FAT-SITUACAO )",
+   "tabelas": [
+    "AGU_FATURA"
+   ],
+   "colunas_gravadas": [
+    "NR_LIGACAO",
+    "AA_MM_REF",
+    "DT_VENCIMENTO",
+    "QT_CONSUMO",
+    "IN_LEITURA",
+    "VL_AGUA",
+    "VL_ESGOTO",
+    "VL_MULTA",
+    "VL_JUROS",
+    "VL_TOTAL",
+    "CD_SITUACAO"
+   ],
+   "id": "SQL-AGUB010-172"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 198,
+   "fim": 203,
+   "paragrafo": "2500-ATUALIZAR-LIGACAO",
+   "verbo": "UPDATE",
+   "texto": "UPDATE AGU.AGU_LIGACAO SET NR_ULT_LEITURA = :LIG-ULT-LEITURA, DT_ULT_LEITURA = :LIG-DT-LEITURA WHERE NR_LIGACAO = :LIG-LIGACAO",
+   "tabelas": [
+    "AGU_LIGACAO"
+   ],
+   "colunas_gravadas": [
+    "NR_ULT_LEITURA",
+    "DT_ULT_LEITURA"
+   ],
+   "condicao": "NR_LIGACAO = :LIG-LIGACAO",
+   "id": "SQL-AGUB010-198"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 230,
+   "fim": 230,
+   "paragrafo": "3000-FIM",
+   "verbo": "COMMIT",
+   "texto": "COMMIT",
+   "tabelas": [],
+   "id": "SQL-AGUB010-230"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 240,
+   "fim": 240,
+   "paragrafo": "9000-ABORTAR",
+   "verbo": "ROLLBACK",
+   "texto": "ROLLBACK",
+   "tabelas": [],
+   "id": "SQL-AGUB010-240"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 18,
+   "fim": 18,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGULEIT",
+   "id": "COPY-AGUB010-18"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 21,
+   "fim": 21,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUREJE",
+   "id": "COPY-AGUB010-21"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 41,
+   "fim": 41,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUCALC",
+   "id": "COPY-AGUB010-41"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 47,
+   "fim": 47,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "1000-INICIO",
+   "id": "PERFORM-AGUB010-47"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 48,
+   "fim": 48,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "2000-TRATAR-LEITURA",
+   "id": "PERFORM-AGUB010-48"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 49,
+   "fim": 49,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "UNTIL",
+   "texto": "WS-FIM-EOF = 'S' OR LEI-E-TRAILER",
+   "tecnico": "controle de laço",
+   "id": "COND-AGUB010-49"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 50,
+   "fim": 50,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "3000-FIM",
+   "id": "PERFORM-AGUB010-50"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 55,
+   "fim": 55,
+   "paragrafo": "1000-INICIO",
+   "verbo": "IF",
+   "texto": "WS-STATUS-LEI NOT = '00' OR WS-STATUS-REJ NOT = '00'",
+   "id": "COND-AGUB010-55"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 56,
+   "fim": 56,
+   "paragrafo": "1000-INICIO",
+   "texto": "ERRO NA ABERTURA DOS ARQUIVOS",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-56"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 57,
+   "fim": 57,
+   "paragrafo": "1000-INICIO",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-57"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 59,
+   "fim": 59,
+   "paragrafo": "1000-INICIO",
+   "alvo": "1100-LER",
+   "id": "PERFORM-AGUB010-59"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 60,
+   "fim": 60,
+   "paragrafo": "1000-INICIO",
+   "verbo": "IF",
+   "texto": "WS-FIM-EOF = 'S' OR NOT LEI-E-CABECALHO",
+   "id": "COND-AGUB010-60"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 61,
+   "fim": 61,
+   "paragrafo": "1000-INICIO",
+   "texto": "ARQUIVO SEM CABECALHO",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-61"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 62,
+   "fim": 62,
+   "paragrafo": "1000-INICIO",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-62"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 67,
+   "fim": 67,
+   "paragrafo": "1000-INICIO",
+   "alvo": "1100-LER",
+   "id": "PERFORM-AGUB010-67"
+  },
+  {
+   "tipo": "ARQ",
+   "inicio": 70,
+   "fim": 70,
+   "paragrafo": "1100-LER",
+   "verbo": "READ",
+   "alvo": "LEITURAS",
+   "id": "ARQ-AGUB010-70"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 71,
+   "fim": 71,
+   "paragrafo": "1100-LER",
+   "alvo": "WS-FIM-EOF",
+   "texto": "WS-FIM-EOF = 'S'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-71"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 75,
+   "fim": 75,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "ADD",
+   "texto": "1 TO WS-LIDOS",
+   "tecnico": "contador",
+   "id": "CALC-AGUB010-75"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 76,
+   "fim": 76,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "WS-REJEITADO",
+   "texto": "WS-REJEITADO = 'N'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-76"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 77,
+   "fim": 77,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "2100-BUSCAR-LIGACAO",
+   "id": "PERFORM-AGUB010-77"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 78,
+   "fim": 78,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "IF",
+   "texto": "WS-REJEITADO = 'N'",
+   "id": "COND-AGUB010-78"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 79,
+   "fim": 79,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "2200-APURAR-CONSUMO",
+   "id": "PERFORM-AGUB010-79"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 81,
+   "fim": 81,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "IF",
+   "texto": "WS-REJEITADO = 'N'",
+   "id": "COND-AGUB010-81"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 82,
+   "fim": 82,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "2300-CALCULAR",
+   "id": "PERFORM-AGUB010-82"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 84,
+   "fim": 84,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "IF",
+   "texto": "WS-REJEITADO = 'N'",
+   "id": "COND-AGUB010-84"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 85,
+   "fim": 85,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "2400-GRAVAR-FATURA",
+   "id": "PERFORM-AGUB010-85"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 87,
+   "fim": 87,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "IF",
+   "texto": "WS-REJEITADO = 'N'",
+   "id": "COND-AGUB010-87"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 88,
+   "fim": 88,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "2500-ATUALIZAR-LIGACAO",
+   "id": "PERFORM-AGUB010-88"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 89,
+   "fim": 89,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "verbo": "ADD",
+   "texto": "1 TO WS-FATURADOS",
+   "tecnico": "contador",
+   "id": "CALC-AGUB010-89"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 91,
+   "fim": 91,
+   "paragrafo": "2000-TRATAR-LEITURA",
+   "alvo": "1100-LER",
+   "id": "PERFORM-AGUB010-91"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 103,
+   "fim": 103,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "EVALUATE",
+   "texto": "SQLCODE",
+   "tecnico": "seletor; contam os WHEN",
+   "id": "COND-AGUB010-103"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 104,
+   "fim": 104,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "WHEN",
+   "texto": "0",
+   "id": "COND-AGUB010-104"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 105,
+   "fim": 105,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "IF",
+   "texto": "LIG-SITUACAO NOT = 'A'",
+   "id": "COND-AGUB010-105"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 106,
+   "fim": 106,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "texto": "LIGACAO NAO ESTA ATIVA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-106"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 107,
+   "fim": 107,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB010-107"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 109,
+   "fim": 109,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "WHEN",
+   "texto": "100",
+   "id": "COND-AGUB010-109"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 110,
+   "fim": 110,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "texto": "LIGACAO NAO CADASTRADA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-110"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 111,
+   "fim": 111,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB010-111"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 112,
+   "fim": 112,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "verbo": "WHEN",
+   "texto": "OTHER",
+   "id": "COND-AGUB010-112"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 113,
+   "fim": 113,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "texto": "ERRO AO LER LIGACAO",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-113"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 114,
+   "fim": 114,
+   "paragrafo": "2100-BUSCAR-LIGACAO",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-114"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 118,
+   "fim": 118,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "alvo": "FAT-TIPO-LEITURA",
+   "texto": "FAT-TIPO-LEITURA = 'R'",
+   "id": "FIXO-AGUB010-118"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 119,
+   "fim": 119,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "EVALUATE",
+   "texto": "TRUE",
+   "tecnico": "seletor; contam os WHEN",
+   "id": "COND-AGUB010-119"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 120,
+   "fim": 120,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "WHEN",
+   "texto": "LEI-IMPEDIDA",
+   "id": "COND-AGUB010-120"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 121,
+   "fim": 121,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "alvo": "2210-ESTIMAR",
+   "id": "PERFORM-AGUB010-121"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 122,
+   "fim": 122,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "WHEN",
+   "texto": "LEI-TROCA",
+   "id": "COND-AGUB010-122"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 124,
+   "fim": 124,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "WHEN",
+   "texto": "LEI-MEDIDOR < LIG-ULT-LEITURA",
+   "id": "COND-AGUB010-124"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 125,
+   "fim": 125,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "texto": "LEITURA MENOR QUE A ANTERIOR",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-125"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 126,
+   "fim": 126,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB010-126"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 127,
+   "fim": 127,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "WHEN",
+   "texto": "OTHER",
+   "id": "COND-AGUB010-127"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 128,
+   "fim": 130,
+   "paragrafo": "2200-APURAR-CONSUMO",
+   "verbo": "COMPUTE",
+   "texto": "FAT-CONSUMO = LEI-MEDIDOR - LIG-ULT-LEITURA",
+   "id": "CALC-AGUB010-128"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 134,
+   "fim": 134,
+   "paragrafo": "2210-ESTIMAR",
+   "alvo": "FAT-TIPO-LEITURA",
+   "texto": "FAT-TIPO-LEITURA = 'E'",
+   "id": "FIXO-AGUB010-134"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 135,
+   "fim": 135,
+   "paragrafo": "2210-ESTIMAR",
+   "verbo": "COMPUTE",
+   "texto": "WS-REF-INICIAL = WS-REFERENCIA - 100",
+   "id": "CALC-AGUB010-135"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 144,
+   "fim": 144,
+   "paragrafo": "2210-ESTIMAR",
+   "verbo": "IF",
+   "texto": "SQLCODE NOT = 0",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB010-144"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 145,
+   "fim": 145,
+   "paragrafo": "2210-ESTIMAR",
+   "texto": "ERRO AO CALCULAR A MEDIA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-145"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 146,
+   "fim": 146,
+   "paragrafo": "2210-ESTIMAR",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-146"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 148,
+   "fim": 148,
+   "paragrafo": "2210-ESTIMAR",
+   "verbo": "IF",
+   "texto": "WS-MEDIA = 0",
+   "id": "COND-AGUB010-148"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 149,
+   "fim": 149,
+   "paragrafo": "2210-ESTIMAR",
+   "alvo": "FAT-CONSUMO",
+   "texto": "FAT-CONSUMO = 10",
+   "id": "FIXO-AGUB010-149"
+  },
+  {
+   "tipo": "CALL",
+   "inicio": 158,
+   "fim": 158,
+   "paragrafo": "2300-CALCULAR",
+   "alvo": "AGUS020",
+   "dinamico": false,
+   "id": "CALL-AGUB010-158"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 159,
+   "fim": 159,
+   "paragrafo": "2300-CALCULAR",
+   "verbo": "IF",
+   "texto": "CAL-RETORNO NOT = 0",
+   "id": "COND-AGUB010-159"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 160,
+   "fim": 160,
+   "paragrafo": "2300-CALCULAR",
+   "texto": "CATEGORIA SEM TARIFA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-160"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 161,
+   "fim": 161,
+   "paragrafo": "2300-CALCULAR",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB010-161"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 171,
+   "fim": 171,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "alvo": "FAT-SITUACAO",
+   "texto": "FAT-SITUACAO = 'A'",
+   "id": "FIXO-AGUB010-171"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 183,
+   "fim": 183,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "verbo": "EVALUATE",
+   "texto": "SQLCODE",
+   "tecnico": "seletor; contam os WHEN",
+   "id": "COND-AGUB010-183"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 184,
+   "fim": 184,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "verbo": "WHEN",
+   "texto": "0",
+   "id": "COND-AGUB010-184"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 186,
+   "fim": 186,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "verbo": "WHEN",
+   "texto": "-803",
+   "id": "COND-AGUB010-186"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 187,
+   "fim": 187,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "texto": "FATURA JA EMITIDA NA REFERENCIA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-187"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 188,
+   "fim": 188,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB010-188"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 189,
+   "fim": 189,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "verbo": "WHEN",
+   "texto": "OTHER",
+   "id": "COND-AGUB010-189"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 190,
+   "fim": 190,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "texto": "ERRO AO GRAVAR FATURA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-190"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 191,
+   "fim": 191,
+   "paragrafo": "2400-GRAVAR-FATURA",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-191"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 195,
+   "fim": 195,
+   "paragrafo": "2500-ATUALIZAR-LIGACAO",
+   "verbo": "IF",
+   "texto": "NOT LEI-IMPEDIDA",
+   "id": "COND-AGUB010-195"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 204,
+   "fim": 204,
+   "paragrafo": "2500-ATUALIZAR-LIGACAO",
+   "verbo": "IF",
+   "texto": "SQLCODE NOT = 0",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB010-204"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 205,
+   "fim": 205,
+   "paragrafo": "2500-ATUALIZAR-LIGACAO",
+   "texto": "ERRO AO ATUALIZAR LIGACAO",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB010-205"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 206,
+   "fim": 206,
+   "paragrafo": "2500-ATUALIZAR-LIGACAO",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB010-206"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 211,
+   "fim": 211,
+   "paragrafo": "2900-REJEITAR",
+   "alvo": "WS-REJEITADO",
+   "texto": "WS-REJEITADO = 'S'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-211"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 212,
+   "fim": 212,
+   "paragrafo": "2900-REJEITAR",
+   "verbo": "ADD",
+   "texto": "1 TO WS-REJEITADOS",
+   "tecnico": "contador",
+   "id": "CALC-AGUB010-212"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 214,
+   "fim": 214,
+   "paragrafo": "2900-REJEITAR",
+   "alvo": "REJ-PROGRAMA",
+   "texto": "REJ-PROGRAMA = 'AGUB010'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-214"
+  },
+  {
+   "tipo": "ARQ",
+   "inicio": 218,
+   "fim": 218,
+   "paragrafo": "2900-REJEITAR",
+   "verbo": "WRITE",
+   "alvo": "REG-REJEITO",
+   "id": "ARQ-AGUB010-218"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 221,
+   "fim": 221,
+   "paragrafo": "3000-FIM",
+   "verbo": "IF",
+   "texto": "WS-FIM-EOF = 'S'",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB010-221"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 222,
+   "fim": 222,
+   "paragrafo": "3000-FIM",
+   "texto": "AGUB010 ARQUIVO SEM TRAILER",
+   "id": "LOG-AGUB010-222"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 223,
+   "fim": 223,
+   "paragrafo": "3000-FIM",
+   "alvo": "WS-RETORNO",
+   "texto": "WS-RETORNO = 8",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-223"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 225,
+   "fim": 225,
+   "paragrafo": "3000-FIM",
+   "verbo": "IF",
+   "texto": "LEI-QTDE NOT = WS-LIDOS",
+   "id": "COND-AGUB010-225"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 226,
+   "fim": 226,
+   "paragrafo": "3000-FIM",
+   "texto": "AGUB010 QUANTIDADE DIFERENTE DO TRAILER",
+   "id": "LOG-AGUB010-226"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 227,
+   "fim": 227,
+   "paragrafo": "3000-FIM",
+   "alvo": "WS-RETORNO",
+   "texto": "WS-RETORNO = 4",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-227"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 232,
+   "fim": 232,
+   "paragrafo": "3000-FIM",
+   "texto": "AGUB010 LIDOS",
+   "id": "LOG-AGUB010-232"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 233,
+   "fim": 233,
+   "paragrafo": "3000-FIM",
+   "texto": "AGUB010 FATURADOS",
+   "id": "LOG-AGUB010-233"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 234,
+   "fim": 234,
+   "paragrafo": "3000-FIM",
+   "texto": "AGUB010 REJEITADOS",
+   "id": "LOG-AGUB010-234"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 239,
+   "fim": 239,
+   "paragrafo": "9000-ABORTAR",
+   "texto": "AGUB010",
+   "id": "LOG-AGUB010-239"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 241,
+   "fim": 241,
+   "paragrafo": "9000-ABORTAR",
+   "alvo": "RETURN-CODE",
+   "texto": "RETURN-CODE = 16",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB010-241"
+  }
+ ],
+ "problemas": []
+}

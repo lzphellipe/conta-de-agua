@@ -1,0 +1,49 @@
+<section class="page-heading">
+  <p class="eyebrow">US-03</p>
+  <h1>Processar encargos</h1>
+  <p>Informe a data de processamento das faturas vencidas.</p>
+</section>
+
+<section class="panel panel-narrow" aria-labelledby="form-encargos-titulo">
+  <div class="panel-heading">
+    <div><h2 id="form-encargos-titulo">Data de processamento</h2></div>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="processar()" [attr.aria-busy]="carregando">
+    <div class="field field-date">
+      <label for="data-processamento-encargos">Data de processamento</label>
+      <input
+        id="data-processamento-encargos"
+        type="date"
+        formControlName="dataProcessamento"
+        required
+      />
+    </div>
+    <div class="form-actions" aria-live="polite">
+      <button class="button button-primary" type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <span class="spinner" aria-hidden="true"></span>
+          Processando…
+        } @else {
+          Processar encargos
+        }
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (erro) {
+  <section class="feedback feedback-error" role="alert">
+    <span class="feedback-mark" aria-hidden="true">!</span>
+    <div><h2>Erro</h2><p>{{ erro }}</p></div>
+  </section>
+}
+
+@if (resultado; as resposta) {
+  <section class="panel panel-narrow result-panel" aria-labelledby="resultado-encargos-titulo" aria-live="polite">
+    <p class="eyebrow">Resultado</p>
+    <h2 id="resultado-encargos-titulo">Processamento concluído</h2>
+    <dl class="metric-grid">
+      <div><dt>Faturas atualizadas</dt><dd>{{ resposta.faturasAtualizadas }}</dd></div>
+    </dl>
+  </section>
+}

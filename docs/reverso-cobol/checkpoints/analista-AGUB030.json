@@ -1,0 +1,169 @@
+{
+ "nota": {
+  "em": "2026-12-30T01:05:27Z",
+  "feito": "RN-AGUB030-001 corrigida na semântica de COND; RN-AGUB030-003 esclarece valores, cálculos, UPDATE e DEC-010 fechada; RN-002/RN-004/RN-005 preservadas",
+  "proximo": "Entrega revisada; conferir 2 validado em zero problemas",
+  "lido": [
+   "cbl/AGUB030.cbl:22-31",
+   "cbl/AGUB030.cbl:46-56",
+   "cbl/AGUB030.cbl:72-77",
+   "cbl/AGUB030.cbl:89-112"
+  ],
+  "duvidas": [],
+  "marcas": {
+   "entrega": "0c903d11da066fcdb83a3e12ace0f4d23dd6067171397b86fbc6c8dfcab1f900",
+   "entrada": null,
+   "fonte": "75fe39e56a2ca310334c503b107a22baebfb174553de80630c121cbbf9e3f310"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:31:50Z",
+   "feito": "RN-AGUB030-001 a RN-AGUB030-003: entrada, seleção e encargos",
+   "proximo": "Criar regra de elegibilidade/efeito de corte nas linhas 32-43 e 113-149; abrir DEC para falha do UPDATE sem tratamento",
+   "lido": [
+    "cbl/AGUB030.cbl:1-107"
+   ],
+   "duvidas": [
+    "Formato de WS-DATA-PROC não validado; UPDATE de ligação e resultado de AGUX900 não verificados"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:32:04Z",
+   "feito": "RN-AGUB030-004 e RN-AGUB030-005: seleção e atualização/call de corte",
+   "proximo": "Abrir decisões sobre formato de data e erro não tratado no corte; rodar conferir 2",
+   "lido": [
+    "cbl/AGUB030.cbl:113-149"
+   ],
+   "duvidas": [
+    "Comportamento desejado em data não vazia inválida e em falha do UPDATE/chamada de corte não é definido pelo programa"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:33:09Z",
+   "feito": "RN-AGUB030-001 a RN-AGUB030-005 e DEC-001/DEC-002: regras, lacunas e conferência zero",
+   "proximo": "Aguardar decisão sobre formato da data e falha na gravação/chamada do corte",
+   "lido": [
+    "cbl/AGUB030.cbl:1-156"
+   ],
+   "duvidas": [
+    "Pendentes respostas humanas de DEC-001 e DEC-002; nenhum fato crítico remanescente sem destino"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:41:46Z",
+   "feito": "Corrigidas RN-AGUB030-001 e RN-AGUB030-003; coberta omissão do JCL AGUDIA",
+   "proximo": "conferir 2 até zero; validar trechos e fatos",
+   "lido": [
+    "cbl/AGUB030.cbl:45-57"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:42:21Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003 corrigidas; omissão do condicionamento do JCL AGUDIA coberta; conferir 2 zero",
+   "proximo": "entrega registrada ao maestro",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:45:19Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003: retiradas garantias não provadas de COMMIT e persistência/valor efetivo de juros e total; abertas DEC-009 e DEC-010",
+   "proximo": "rodar conferir 2 até zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56",
+    "cbl/AGUB030.cbl:89-108"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:47:41Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003: corrigidas para afirmar somente execução, com DEC-009 e DEC-010 preservadas",
+   "proximo": "rodar conferir 2 até zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:51:05Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003: corrigidas para COMMIT executado sem verificacao e calculos de multa, juros e total com DEC-010 preservada",
+   "proximo": "rodar conferir 2 ate zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56",
+    "cbl/AGUB030.cbl:89-108"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T00:56:18Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003 corrigidas conforme a refutação; DEC-009 e DEC-010 preservadas",
+   "proximo": "rodar conferir 2 até zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56",
+    "cbl/AGUB030.cbl:89-108",
+    "cbl/AGUB030.cbl:150-156"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:01:00Z",
+   "feito": "RN-AGUB030-001 e RN-AGUB030-003 corrigidas: JCL/SYSIN/COMMIT/STOP RUN e ROUNDED/PIC/ON SIZE ERROR/DEC-010",
+   "proximo": "corrigir trechos ou fatos apontados pelo conferir 2 e validar regras 001 a 005",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:01:15Z",
+   "feito": "Trechos da RN-AGUB030-001 ajustados para o JCL e linhas de entrada/falha; RN-AGUB030-003 apontada para WS-BASE e copybook correto",
+   "proximo": "rodar conferir 2 ate zero",
+   "lido": [
+    "cbl/AGUB030.cbl:46-56"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:01:31Z",
+   "feito": "Trechos conflitantes removidos: JCL permanece na Fonte literal e os campos do copybook ficam sem trechos cruzados",
+   "proximo": "rodar conferir 2 ate zero",
+   "lido": [
+    "cbl/AGUB030.cbl:89-108"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:01:41Z",
+   "feito": "Trecho literal do AGUFATU recuperado para cobrir os campos PIC",
+   "proximo": "rodar conferir 2 ate zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:89-108"
+   ],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:04:55Z",
+   "feito": "Corrigidas RN-AGUB030-001 e RN-AGUB030-003; preservadas RN-002/RN-004/RN-005",
+   "proximo": "Rodar conferir 2 --programa AGUB030 até zero e entregar",
+   "lido": [
+    "cbl/AGUB030.cbl:22-31",
+    "cbl/AGUB030.cbl:46-56",
+    "cbl/AGUB030.cbl:72-77",
+    "cbl/AGUB030.cbl:89-112"
+   ],
+   "duvidas": []
+  }
+ ],
+ "medido": {
+  "em": "2026-12-30T01:05:38Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "0c903d11da066fcdb83a3e12ace0f4d23dd6067171397b86fbc6c8dfcab1f900",
+   "entrada": null,
+   "fonte": "75fe39e56a2ca310334c503b107a22baebfb174553de80630c121cbbf9e3f310"
+  }
+ }
+}

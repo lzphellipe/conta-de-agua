@@ -1,0 +1,93 @@
+{
+ "nota": {
+  "em": "2026-12-30T01:22:48Z",
+  "feito": "RN-AGUS020-005 a RN-AGUS020-007: comercial, esgoto e total",
+  "proximo": "conferir cobertura das 33 regras e executar conferir 7",
+  "lido": [],
+  "duvidas": [],
+  "marcas": {
+   "entrega": "bdcacd87ee120ef07657351c7cf493021c2a2b34595ff0d7b754dc7d2984d90e",
+   "entrada": "26c55eb1d20d497ded038653286b2d4c60ed7bedd1ad3a51721f72242faaa1e3"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T01:21:34Z",
+   "feito": "RN-AGUB010-001 a RN-AGUB010-003: abertura, encerramento por trailer e elegibilidade da ligação",
+   "proximo": "RN-AGUB010-004: verificar interrupcao apos rejeicao",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:21:41Z",
+   "feito": "RN-AGUB010-004 a RN-AGUB010-006: interrupcao, apuracao e estimativa por media",
+   "proximo": "RN-AGUB010-007: tarifa delegada",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:21:48Z",
+   "feito": "RN-AGUB010-007 a RN-AGUB010-009: tarifa delegada, gravacao e atualizacao",
+   "proximo": "RN-AGUB010-010: destino do registro de rejeicao",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:21:54Z",
+   "feito": "RN-AGUB010-010 a RN-AGUB010-012: rejeicao fora, abortador e contadores",
+   "proximo": "RN-AGUB010-013: registro nao trailer",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:01Z",
+   "feito": "RN-AGUB010-013 a RN-AGUB010-015: registros nao trailer e encerramento sem confirmacao",
+   "proximo": "RN-AGUB030-001: JCL, data e encerramento",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:08Z",
+   "feito": "RN-AGUB030-001 a RN-AGUB030-003: JCL/data, selecao vencida e encargos",
+   "proximo": "RN-AGUB030-004: selecao de corte",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:16Z",
+   "feito": "RN-AGUB030-004 a RN-AGUB040-001: selecao/corte e abertura dos pagamentos",
+   "proximo": "RN-AGUB040-002: consulta e ordem das rejeicoes",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:23Z",
+   "feito": "RN-AGUB040-002 a RN-AGUB040-004: consulta, rejeicao fora e baixa",
+   "proximo": "RN-AGUB040-005: religacao",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:30Z",
+   "feito": "RN-AGUB040-005 a RN-AGUS020-001: religacao, encerramento e roteamento tarifario",
+   "proximo": "RN-AGUS020-002: categoria desconhecida",
+   "lido": [],
+   "duvidas": []
+  },
+  {
+   "em": "2026-12-30T01:22:38Z",
+   "feito": "RN-AGUS020-002 a RN-AGUS020-004: categoria, faixas residenciais e desconto social",
+   "proximo": "RN-AGUS020-005: faixa comercial",
+   "lido": [],
+   "duvidas": []
+  }
+ ],
+ "medido": {
+  "em": "2026-12-30T01:23:15Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "1dd0bc3656f2d523859f89c5fcfe539327390b97406ac747daf1864a5a626e77",
+   "entrada": "26c55eb1d20d497ded038653286b2d4c60ed7bedd1ad3a51721f72242faaa1e3"
+  }
+ }
+}

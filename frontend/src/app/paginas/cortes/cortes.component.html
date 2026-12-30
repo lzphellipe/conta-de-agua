@@ -1,0 +1,59 @@
+<section class="page-heading">
+  <p class="eyebrow">US-04</p>
+  <h1>Processar cortes</h1>
+  <p>Informe a data de processamento para selecionar as ligações elegíveis.</p>
+</section>
+
+<section class="panel panel-narrow" aria-labelledby="form-cortes-titulo">
+  <div class="panel-heading">
+    <div><h2 id="form-cortes-titulo">Data de processamento</h2></div>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="processar()" [attr.aria-busy]="carregando">
+    <div class="field field-date">
+      <label for="data-processamento-cortes">Data de processamento</label>
+      <input
+        id="data-processamento-cortes"
+        type="date"
+        formControlName="dataProcessamento"
+        required
+      />
+    </div>
+    <div class="form-actions" aria-live="polite">
+      <button class="button button-primary" type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <span class="spinner" aria-hidden="true"></span>
+          Processando…
+        } @else {
+          Processar cortes
+        }
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (erro) {
+  <section class="feedback feedback-error" role="alert">
+    <span class="feedback-mark" aria-hidden="true">!</span>
+    <div><h2>Erro</h2><p>{{ erro }}</p></div>
+  </section>
+}
+
+@if (resultado; as resposta) {
+  <section class="panel panel-narrow result-panel" aria-labelledby="resultado-cortes-titulo" aria-live="polite">
+    <p class="eyebrow">Resultado</p>
+    <h2 id="resultado-cortes-titulo">Processamento concluído</h2>
+    <dl class="metric-grid">
+      <div><dt>Ligações cortadas</dt><dd>{{ resposta.ligacoesCortadas }}</dd></div>
+    </dl>
+    @if (resposta.ligacaoIds.length > 0) {
+      <div class="result-list">
+        <h3>Ligações</h3>
+        <ul>
+          @for (ligacaoId of resposta.ligacaoIds; track ligacaoId) {
+            <li>{{ ligacaoId }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+}

@@ -1,0 +1,90 @@
+{
+ "nota": {
+  "em": "2026-12-30T00:42:03Z",
+  "feito": "RN-AGUB040-001 a RN-AGUB040-006 corrigidas; conferência etapa 2 sem problemas",
+  "proximo": "Entrega registrada; aguardando maestro",
+  "lido": [
+   "cbl/AGUB040.cbl:37-53",
+   "cbl/AGUB040.cbl:56-100",
+   "cbl/AGUB040.cbl:104-142",
+   "cbl/AGUB040.cbl:137-142"
+  ],
+  "duvidas": [
+   "Nenhuma sobre STOP RUN; DEC-004 aberta permanece para fechamento exclusivo pela pessoa"
+  ],
+  "marcas": {
+   "entrega": "aadbf065c95bb7e1652ed39e04769fa176cc630011ab218488cbd00f1dcc0ea8",
+   "entrada": null,
+   "fonte": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd"
+  }
+ },
+ "medido": {
+  "em": "2026-12-30T00:41:59Z",
+  "problemas": 0,
+  "marcas": {
+   "entrega": "aadbf065c95bb7e1652ed39e04769fa176cc630011ab218488cbd00f1dcc0ea8",
+   "entrada": null,
+   "fonte": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd"
+  }
+ },
+ "historico": [
+  {
+   "em": "2026-12-30T00:32:52Z",
+   "feito": "RN-AGUB040-001 a RN-AGUB040-006 gravadas; DEC-004 aberta; ARQ-AGUB040-51 descartado",
+   "proximo": "Rodar conferir 2 --programa AGUB040; corrigir todos os problemas até zero",
+   "lido": [
+    "cbl/AGUB040.cbl:35-44",
+    "cbl/AGUB040.cbl:45-57",
+    "cbl/AGUB040.cbl:58-84",
+    "cbl/AGUB040.cbl:85-100",
+    "cbl/AGUB040.cbl:104-128",
+    "cbl/AGUB040.cbl:129-141"
+   ],
+   "duvidas": [
+    "DEC-004: se 9000-ABORTAR deve encerrar execução ou se a continuação após PERFORM é intencional"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:33:03Z",
+   "feito": "RN-AGUB040-001 a RN-AGUB040-006 atualizadas; DEC-004 aberta; ARQ-AGUB040-51 descartado",
+   "proximo": "Rodar conferir 2 --programa AGUB040 até zero",
+   "lido": [
+    "cbl/AGUB040.cbl:35-44",
+    "cbl/AGUB040.cbl:45-57",
+    "cbl/AGUB040.cbl:58-84",
+    "cbl/AGUB040.cbl:85-100",
+    "cbl/AGUB040.cbl:104-128",
+    "cbl/AGUB040.cbl:129-141"
+   ],
+   "duvidas": [
+    "DEC-004: se 9000-ABORTAR deve encerrar execução ou se a continuação após PERFORM é intencional"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:41:30Z",
+   "feito": "RN-AGUB040-001 a RN-AGUB040-003 corrigidas: STOP RUN no aborto e WRITE sem verificação",
+   "proximo": "Corrigir RN-AGUB040-004 a RN-AGUB040-006 e conferir 2",
+   "lido": [
+    "cbl/AGUB040.cbl:37-53",
+    "cbl/AGUB040.cbl:56-100",
+    "cbl/AGUB040.cbl:104-142"
+   ],
+   "duvidas": [
+    "Nenhuma sobre o fluxo de 9000-ABORTAR: STOP RUN explícito; DEC-004 permanece aberta, fechamento só pela pessoa"
+   ]
+  },
+  {
+   "em": "2026-12-30T00:41:45Z",
+   "feito": "RN-AGUB040-001 a RN-AGUB040-006 corrigidas; STOP RUN explícito e efeitos de falhas documentados",
+   "proximo": "Rodar conferir 2 --programa AGUB040 até zero; depois registrar ENTREGAR",
+   "lido": [
+    "cbl/AGUB040.cbl:37-53",
+    "cbl/AGUB040.cbl:56-100",
+    "cbl/AGUB040.cbl:104-142"
+   ],
+   "duvidas": [
+    "Nenhuma sobre STOP RUN no 9000-ABORTAR; DEC-004 continua aberta e só a pessoa pode fechá-la"
+   ]
+  }
+ ]
+}

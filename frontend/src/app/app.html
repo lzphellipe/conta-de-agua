@@ -1,0 +1,52 @@
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/faturas" aria-label="Conta de água, início">
+      <span class="brand-mark" aria-hidden="true">CA</span>
+      <span class="brand-name">Conta de água</span>
+    </a>
+
+    <div class="nav-label">Processamentos</div>
+    <nav aria-label="Navegação principal">
+      <a routerLink="/faturas" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <span class="nav-number">01</span>
+        <span>Leituras e faturas</span>
+      </a>
+      <a routerLink="/tarifas" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <span class="nav-number">02</span>
+        <span>Tarifas</span>
+      </a>
+      <a routerLink="/encargos" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <span class="nav-number">03</span>
+        <span>Encargos</span>
+      </a>
+      <a routerLink="/cortes" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <span class="nav-number">04</span>
+        <span>Cortes</span>
+      </a>
+      <a routerLink="/pagamentos" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <span class="nav-number">05</span>
+        <span>Pagamentos</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Integração REST · /api
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <span>Operações de faturamento</span>
+      <span class="topbar-badge">Conta de água</span>
+    </header>
+    <main id="conteudo" class="main-content" tabindex="-1">
+      <router-outlet />
+    </main>
+    <footer class="page-footer">
+      <span>Conta de água</span>
+      <span>Processamentos</span>
+    </footer>
+  </div>
+</div>

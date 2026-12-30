@@ -1,0 +1,572 @@
+{
+ "programa": "AGUB040",
+ "arquivo": "cbl/AGUB040.cbl",
+ "linhas": 142,
+ "sha256": "41399e5eeaac4bf4608b80cea34d926440b09c4809be9eed0653854888eabbfd",
+ "tipo": "cobol",
+ "program_id": "AGUB040",
+ "paragrafos": [
+  {
+   "nome": "0000-PRINCIPAL",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 36,
+   "fim": 49
+  },
+  {
+   "nome": "1000-LER",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 50,
+   "fim": 54
+  },
+  {
+   "nome": "2000-TRATAR-PAGAMENTO",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 55,
+   "fim": 83
+  },
+  {
+   "nome": "2100-BAIXAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 84,
+   "fim": 102
+  },
+  {
+   "nome": "2200-RELIGAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 103,
+   "fim": 127
+  },
+  {
+   "nome": "2900-REJEITAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 128,
+   "fim": 136
+  },
+  {
+   "nome": "9000-ABORTAR",
+   "tipo": "paragrafo",
+   "secao": null,
+   "inicio": 137,
+   "fim": 142
+  }
+ ],
+ "fatos": [
+  {
+   "tipo": "SQL",
+   "inicio": 33,
+   "fim": 33,
+   "paragrafo": "DATA-DIVISION",
+   "verbo": "INCLUDE",
+   "texto": "INCLUDE SQLCA",
+   "tabelas": [],
+   "membro": "SQLCA",
+   "id": "SQL-AGUB040-33"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 34,
+   "fim": 34,
+   "paragrafo": "DATA-DIVISION",
+   "verbo": "INCLUDE",
+   "texto": "INCLUDE AGUFATU",
+   "tabelas": [],
+   "membro": "AGUFATU",
+   "id": "SQL-AGUB040-34"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 44,
+   "fim": 44,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "COMMIT",
+   "texto": "COMMIT",
+   "tabelas": [],
+   "id": "SQL-AGUB040-44"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 58,
+   "fim": 64,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "SELECT",
+   "texto": "SELECT CD_SITUACAO, VL_TOTAL INTO :FAT-SITUACAO, :FAT-VL-TOTAL FROM AGU.AGU_FATURA WHERE NR_LIGACAO = :FAT-LIGACAO AND AA_MM_REF = :FAT-REFERENCIA",
+   "tabelas": [
+    "AGU_FATURA"
+   ],
+   "condicao": "NR_LIGACAO = :FAT-LIGACAO AND AA_MM_REF = :FAT-REFERENCIA",
+   "id": "SQL-AGUB040-58"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 88,
+   "fim": 95,
+   "paragrafo": "2100-BAIXAR",
+   "verbo": "UPDATE",
+   "texto": "UPDATE AGU.AGU_FATURA SET CD_SITUACAO = :FAT-SITUACAO, DT_PAGAMENTO = :FAT-DT-PAGAMENTO, VL_PAGO = :FAT-VL-PAGO WHERE NR_LIGACAO = :FAT-LIGACAO AND AA_MM_REF = :FAT-REFERENCIA",
+   "tabelas": [
+    "AGU_FATURA"
+   ],
+   "colunas_gravadas": [
+    "CD_SITUACAO",
+    "DT_PAGAMENTO",
+    "VL_PAGO"
+   ],
+   "condicao": "NR_LIGACAO = :FAT-LIGACAO AND AA_MM_REF = :FAT-REFERENCIA",
+   "id": "SQL-AGUB040-88"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 104,
+   "fim": 110,
+   "paragrafo": "2200-RELIGAR",
+   "verbo": "SELECT",
+   "texto": "SELECT COUNT(*) INTO :WS-QT-VENCIDAS FROM AGU.AGU_FATURA WHERE NR_LIGACAO = :FAT-LIGACAO AND CD_SITUACAO = 'V'",
+   "tabelas": [
+    "AGU_FATURA"
+   ],
+   "condicao": "NR_LIGACAO = :FAT-LIGACAO AND CD_SITUACAO = 'V'",
+   "id": "SQL-AGUB040-104"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 116,
+   "fim": 121,
+   "paragrafo": "2200-RELIGAR",
+   "verbo": "UPDATE",
+   "texto": "UPDATE AGU.AGU_LIGACAO SET CD_SITUACAO = 'A' WHERE NR_LIGACAO = :FAT-LIGACAO AND CD_SITUACAO = 'C'",
+   "tabelas": [
+    "AGU_LIGACAO"
+   ],
+   "colunas_gravadas": [
+    "CD_SITUACAO"
+   ],
+   "condicao": "NR_LIGACAO = :FAT-LIGACAO AND CD_SITUACAO = 'C'",
+   "id": "SQL-AGUB040-116"
+  },
+  {
+   "tipo": "SQL",
+   "inicio": 140,
+   "fim": 140,
+   "paragrafo": "9000-ABORTAR",
+   "verbo": "ROLLBACK",
+   "texto": "ROLLBACK",
+   "tabelas": [],
+   "id": "SQL-AGUB040-140"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 18,
+   "fim": 18,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUPAGT",
+   "id": "COPY-AGUB040-18"
+  },
+  {
+   "tipo": "COPY",
+   "inicio": 21,
+   "fim": 21,
+   "paragrafo": "DATA-DIVISION",
+   "membro": "AGUREJE",
+   "id": "COPY-AGUB040-21"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 38,
+   "fim": 38,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "IF",
+   "texto": "WS-STATUS-PAG NOT = '00' OR WS-STATUS-REJ NOT = '00'",
+   "id": "COND-AGUB040-38"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 39,
+   "fim": 39,
+   "paragrafo": "0000-PRINCIPAL",
+   "texto": "ERRO NA ABERTURA DOS ARQUIVOS",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-39"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 40,
+   "fim": 40,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB040-40"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 42,
+   "fim": 42,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "1000-LER",
+   "id": "PERFORM-AGUB040-42"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 43,
+   "fim": 43,
+   "paragrafo": "0000-PRINCIPAL",
+   "alvo": "2000-TRATAR-PAGAMENTO",
+   "id": "PERFORM-AGUB040-43"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 43,
+   "fim": 43,
+   "paragrafo": "0000-PRINCIPAL",
+   "verbo": "UNTIL",
+   "texto": "WS-FIM-EOF = 'S'",
+   "tecnico": "controle de laço",
+   "id": "COND-AGUB040-43"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 46,
+   "fim": 46,
+   "paragrafo": "0000-PRINCIPAL",
+   "texto": "AGUB040 BAIXADOS",
+   "id": "LOG-AGUB040-46"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 47,
+   "fim": 47,
+   "paragrafo": "0000-PRINCIPAL",
+   "texto": "AGUB040 REJEITADOS",
+   "id": "LOG-AGUB040-47"
+  },
+  {
+   "tipo": "ARQ",
+   "inicio": 51,
+   "fim": 51,
+   "paragrafo": "1000-LER",
+   "verbo": "READ",
+   "alvo": "PAGTOS",
+   "id": "ARQ-AGUB040-51"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 52,
+   "fim": 52,
+   "paragrafo": "1000-LER",
+   "alvo": "WS-FIM-EOF",
+   "texto": "WS-FIM-EOF = 'S'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB040-52"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 65,
+   "fim": 65,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "EVALUATE",
+   "texto": "TRUE",
+   "tecnico": "seletor; contam os WHEN",
+   "id": "COND-AGUB040-65"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 66,
+   "fim": 66,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "WHEN",
+   "texto": "SQLCODE = 100",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB040-66"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 67,
+   "fim": 67,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "texto": "FATURA NAO ENCONTRADA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-67"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 68,
+   "fim": 68,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB040-68"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 69,
+   "fim": 69,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "WHEN",
+   "texto": "SQLCODE NOT = 0",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB040-69"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 70,
+   "fim": 70,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "texto": "ERRO AO LER FATURA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-70"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 71,
+   "fim": 71,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB040-71"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 72,
+   "fim": 72,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "WHEN",
+   "texto": "FAT-SITUACAO = 'P'",
+   "id": "COND-AGUB040-72"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 73,
+   "fim": 73,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "texto": "PAGAMENTO EM DUPLICIDADE",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-73"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 74,
+   "fim": 74,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB040-74"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 75,
+   "fim": 75,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "WHEN",
+   "texto": "PAG-VALOR < FAT-VL-TOTAL",
+   "id": "COND-AGUB040-75"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 76,
+   "fim": 76,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "texto": "VALOR MENOR QUE O DEVIDO",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-76"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 77,
+   "fim": 77,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "2900-REJEITAR",
+   "id": "PERFORM-AGUB040-77"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 78,
+   "fim": 78,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "verbo": "WHEN",
+   "texto": "OTHER",
+   "id": "COND-AGUB040-78"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 79,
+   "fim": 79,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "2100-BAIXAR",
+   "id": "PERFORM-AGUB040-79"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 80,
+   "fim": 80,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "2200-RELIGAR",
+   "id": "PERFORM-AGUB040-80"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 82,
+   "fim": 82,
+   "paragrafo": "2000-TRATAR-PAGAMENTO",
+   "alvo": "1000-LER",
+   "id": "PERFORM-AGUB040-82"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 85,
+   "fim": 85,
+   "paragrafo": "2100-BAIXAR",
+   "alvo": "FAT-SITUACAO",
+   "texto": "FAT-SITUACAO = 'P'",
+   "id": "FIXO-AGUB040-85"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 96,
+   "fim": 96,
+   "paragrafo": "2100-BAIXAR",
+   "verbo": "IF",
+   "texto": "SQLCODE NOT = 0",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB040-96"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 97,
+   "fim": 97,
+   "paragrafo": "2100-BAIXAR",
+   "texto": "ERRO AO BAIXAR FATURA",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-97"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 98,
+   "fim": 98,
+   "paragrafo": "2100-BAIXAR",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB040-98"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 100,
+   "fim": 100,
+   "paragrafo": "2100-BAIXAR",
+   "verbo": "ADD",
+   "texto": "1 TO WS-BAIXADOS",
+   "tecnico": "contador",
+   "id": "CALC-AGUB040-100"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 111,
+   "fim": 111,
+   "paragrafo": "2200-RELIGAR",
+   "verbo": "IF",
+   "texto": "SQLCODE NOT = 0",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB040-111"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 112,
+   "fim": 112,
+   "paragrafo": "2200-RELIGAR",
+   "texto": "ERRO AO CONTAR FATURAS VENCIDAS",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-112"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 113,
+   "fim": 113,
+   "paragrafo": "2200-RELIGAR",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB040-113"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 115,
+   "fim": 115,
+   "paragrafo": "2200-RELIGAR",
+   "verbo": "IF",
+   "texto": "WS-QT-VENCIDAS = 0",
+   "id": "COND-AGUB040-115"
+  },
+  {
+   "tipo": "COND",
+   "inicio": 122,
+   "fim": 122,
+   "paragrafo": "2200-RELIGAR",
+   "verbo": "IF",
+   "texto": "SQLCODE NOT = 0 AND SQLCODE NOT = 100",
+   "tecnico": "só testa retorno ou fim de leitura",
+   "id": "COND-AGUB040-122"
+  },
+  {
+   "tipo": "MSG",
+   "inicio": 123,
+   "fim": 123,
+   "paragrafo": "2200-RELIGAR",
+   "texto": "ERRO AO RELIGAR",
+   "destino": "WS-MENSAGEM",
+   "id": "MSG-AGUB040-123"
+  },
+  {
+   "tipo": "PERFORM",
+   "inicio": 124,
+   "fim": 124,
+   "paragrafo": "2200-RELIGAR",
+   "alvo": "9000-ABORTAR",
+   "id": "PERFORM-AGUB040-124"
+  },
+  {
+   "tipo": "CALC",
+   "inicio": 129,
+   "fim": 129,
+   "paragrafo": "2900-REJEITAR",
+   "verbo": "ADD",
+   "texto": "1 TO WS-REJEITADOS",
+   "tecnico": "contador",
+   "id": "CALC-AGUB040-129"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 131,
+   "fim": 131,
+   "paragrafo": "2900-REJEITAR",
+   "alvo": "REJ-PROGRAMA",
+   "texto": "REJ-PROGRAMA = 'AGUB040'",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB040-131"
+  },
+  {
+   "tipo": "ARQ",
+   "inicio": 135,
+   "fim": 135,
+   "paragrafo": "2900-REJEITAR",
+   "verbo": "WRITE",
+   "alvo": "REG-REJEITO",
+   "id": "ARQ-AGUB040-135"
+  },
+  {
+   "tipo": "LOG",
+   "inicio": 139,
+   "fim": 139,
+   "paragrafo": "9000-ABORTAR",
+   "texto": "AGUB040",
+   "id": "LOG-AGUB040-139"
+  },
+  {
+   "tipo": "FIXO",
+   "inicio": 141,
+   "fim": 141,
+   "paragrafo": "9000-ABORTAR",
+   "alvo": "RETURN-CODE",
+   "texto": "RETURN-CODE = 16",
+   "tecnico": "valor fixo em campo que não aparece num INSERT ou UPDATE; confira os que vão para arquivo",
+   "id": "FIXO-AGUB040-141"
+  }
+ ],
+ "problemas": []
+}
