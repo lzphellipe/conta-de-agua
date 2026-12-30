@@ -1,0 +1,1 @@
+{"id":"cobol","nome":"COBOL","raiz":"docs/reverso-cobol","leitores":["cobol"],"historias":[1,49],"le":"COBOL com DB2, CICS, IMS (DL/I), arquivos, telas MFS e BMS e copybooks","exemplo":{"PROG":"PGMA0001","ARQ":"pgma0001.cbl","FATO":"SQL-PGMA0001-120","TRECHO":"WHERE DVCTO >= :WS-DVCTO","PASTA":"cbl/**"}}

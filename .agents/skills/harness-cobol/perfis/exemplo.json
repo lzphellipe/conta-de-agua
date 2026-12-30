@@ -1,0 +1,1 @@
+{"perfil":"exemplo-cobol","titulo":"Cartões: lançar transação","fonte":["app/cbl","app/cpy","app/bms"],"jcl":"app/jcl","programas":["COTRN02C","CBTRN02C"],"tabelas_tecnicas":[],"paragrafos_tecnicos":[],"limite_linhas_historia":200}
