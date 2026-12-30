@@ -160,3 +160,13 @@
 - **Resposta:** A) Definir uma regra ou valor para fatura.canal_envio no sistema novo; não inferir do legado.
 - **Decidido por:** Luiz Felipe, 2026-12-30: “Autorizou a decisao conservadora para destino de dados ausentes”
 - **Aberta por:** dados
+
+## DEC-016 — Tipo de leitura no modelo novo (substitui a DEC-012)
+- **Pergunta:** A média da leitura impedida usa só faturas reais (RN-AGUB010-006). O tipo IN_LEITURA deve voltar a ser guardado no modelo novo?
+- **Opções:** A) Sim: guardar em fatura.tipo_leitura (R = REAL, E = ESTIMADA). B) Não: manter a DEC-012, e a média passa a incluir estimativas.
+- **Recomendação:** A, porque sem o tipo a regra da média não pode ser cumprida.
+- **Regras afetadas:** RN-AGUB010-006,RN-AGUB010-008
+- **Estado:** fechada
+- **Resposta:** A) Guardar em fatura.tipo_leitura (R = REAL, E = ESTIMADA). Substitui a DEC-012.
+- **Decidido por:** Luiz Felipe, 2026-12-30: “Pode fazer direto na main”
+- **Aberta por:** dados

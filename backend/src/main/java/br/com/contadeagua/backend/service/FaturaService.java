@@ -8,13 +8,13 @@ import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
 import br.com.contadeagua.backend.domain.OcorrenciaLeitura;
 import br.com.contadeagua.backend.domain.SituacaoLigacao;
+import br.com.contadeagua.backend.domain.TipoLeitura;
 import br.com.contadeagua.backend.repository.FaturaRepository;
+import br.com.contadeagua.backend.repository.HistoricoConsumo;
 import br.com.contadeagua.backend.repository.LigacaoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ import java.util.List;
 @Service
 public class FaturaService {
 
-    private static final BigDecimal CONSUMO_PADRAO_SEM_HISTORICO = BigDecimal.TEN;
+    private static final int CONSUMO_PADRAO_SEM_HISTORICO = 10;
 
     private final LigacaoRepository ligacaoRepository;
     private final FaturaRepository faturaRepository;
@@ -54,13 +54,21 @@ public class FaturaService {
             }
         }
         int rejeitados = resultados.size() - faturados;
-        int codigoRetorno = request.quantidadeTrailer() != null
-                && request.quantidadeTrailer() != resultados.size() ? 4 : 0;
+        int codigoRetorno = 0;
+        String mensagemRetorno = null;
+        if (request.quantidadeTrailer() == null) {
+            codigoRetorno = 8;
+            mensagemRetorno = "ARQUIVO SEM TRAILER";
+        } else if (request.quantidadeTrailer() != resultados.size()) {
+            codigoRetorno = 4;
+            mensagemRetorno = "QUANTIDADE DIFERENTE DO TRAILER";
+        }
         return new FaturaBatchResponse(
                 resultados.size(),
                 faturados,
                 rejeitados,
                 codigoRetorno,
+                mensagemRetorno,
                 resultados);
     }
 
@@ -89,11 +97,15 @@ public class FaturaService {
             return LeituraResultado.rejeitada(leitura.ligacaoId(), "FATURA JA EMITIDA NA REFERENCIA");
         }
 
+        TipoLeitura tipoLeitura = leitura.ocorrencia() == OcorrenciaLeitura.IMPEDIDA
+                ? TipoLeitura.ESTIMADA
+                : TipoLeitura.REAL;
         Fatura fatura = new Fatura(
                 ligacao,
                 request.referencia(),
                 request.vencimento(),
                 apurado.consumoM3(),
+                tipoLeitura,
                 calculo.valorAgua(),
                 calculo.valorEsgoto(),
                 calculo.valorTotal());
@@ -106,16 +118,19 @@ public class FaturaService {
         return LeituraResultado.faturada(
                 leitura.ligacaoId(),
                 salva.getId(),
-                apurado.consumoM3());
+                apurado.consumoM3(),
+                tipoLeitura);
     }
 
     private ConsumoApurado apurarConsumo(YearMonth referencia, Ligacao ligacao, LeituraRequest leitura) {
         if (leitura.ocorrencia() == OcorrenciaLeitura.IMPEDIDA) {
             YearMonth referenciaInicial = referencia.minusYears(1);
-            Double media = faturaRepository.calcularConsumoMedio(ligacao.getId(), referenciaInicial);
-            int consumo = media == null || media == 0.0d
-                    ? CONSUMO_PADRAO_SEM_HISTORICO.intValue()
-                    : BigDecimal.valueOf(media).setScale(0, RoundingMode.HALF_UP).intValueExact();
+            HistoricoConsumo historico = faturaRepository.somarConsumo(
+                    ligacao.getId(),
+                    TipoLeitura.REAL,
+                    referenciaInicial);
+            long media = historico.quantidade() == 0 ? 0 : historico.somaM3() / historico.quantidade();
+            int consumo = media == 0 ? CONSUMO_PADRAO_SEM_HISTORICO : Math.toIntExact(media);
             return new ConsumoApurado(consumo, null);
         }
         if (leitura.ocorrencia() == OcorrenciaLeitura.TROCA) {

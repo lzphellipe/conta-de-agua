@@ -2,6 +2,7 @@ package br.com.contadeagua.backend.repository;
 
 import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.SituacaoFatura;
+import br.com.contadeagua.backend.domain.TipoLeitura;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -49,11 +50,15 @@ public interface FaturaRepository extends JpaRepository<Fatura, UUID> {
     long countByLigacao_IdAndSituacao(Long ligacaoId, SituacaoFatura situacao);
 
     @Query("""
-            select avg(f.consumoM3) from Fatura f
+            select new br.com.contadeagua.backend.repository.HistoricoConsumo(
+                coalesce(sum(f.consumoM3), 0L), count(f))
+            from Fatura f
             where f.ligacao.id = :ligacaoId
+              and f.tipoLeitura = :tipoLeitura
               and f.referencia >= :referenciaInicial
             """)
-    Double calcularConsumoMedio(
+    HistoricoConsumo somarConsumo(
             @Param("ligacaoId") Long ligacaoId,
+            @Param("tipoLeitura") TipoLeitura tipoLeitura,
             @Param("referenciaInicial") YearMonth referenciaInicial);
 }

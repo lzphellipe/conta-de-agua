@@ -17,6 +17,7 @@ import { finalize } from 'rxjs';
 import {
   FaturaBatchResponse,
   OcorrenciaLeitura,
+  TipoLeitura,
 } from '../../core/modelos/api.models';
 import { mensagemErroApi } from '../../core/servicos/erro-api';
 import { FaturaService } from '../../core/servicos/fatura.service';
@@ -39,6 +40,10 @@ export class FaturasComponent {
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly ocorrencias: OcorrenciaLeitura[] = ['NORMAL', 'TROCA', 'IMPEDIDA'];
+  readonly rotulosTipoLeitura: Record<TipoLeitura, string> = {
+    REAL: 'Real',
+    ESTIMADA: 'Estimada',
+  };
   readonly leituras = new FormArray<FormGroup<LeituraControls>>([
     this.novaLeitura(),
   ]);

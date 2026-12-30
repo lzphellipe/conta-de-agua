@@ -7,6 +7,7 @@ import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
 import br.com.contadeagua.backend.domain.SituacaoFatura;
 import br.com.contadeagua.backend.domain.SituacaoLigacao;
+import br.com.contadeagua.backend.domain.TipoLeitura;
 import br.com.contadeagua.backend.repository.FaturaRepository;
 import br.com.contadeagua.backend.repository.LigacaoRepository;
 import org.junit.jupiter.api.AfterEach;
@@ -56,6 +57,7 @@ class ProcessamentoFinanceiroServiceTest {
                 YearMonth.of(2026, 10),
                 LocalDate.of(2026, 11, 29),
                 10,
+                TipoLeitura.REAL,
                 new BigDecimal("100.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("100.00"));
@@ -117,6 +119,7 @@ class ProcessamentoFinanceiroServiceTest {
                 referencia,
                 vencimento,
                 10,
+                TipoLeitura.REAL,
                 new BigDecimal("30.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("30.00")));

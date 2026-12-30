@@ -41,7 +41,11 @@
           min="0"
           step="1"
           formControlName="quantidadeTrailer"
+          aria-describedby="quantidade-trailer-ajuda"
         />
+        <span id="quantidade-trailer-ajuda" class="field-hint">
+          Total de leituras do lote. Se ficar vazio, as faturas são gravadas, mas o resultado traz um aviso.
+        </span>
       </div>
     </div>
 
@@ -133,6 +137,33 @@
 }
 
 @if (resultado; as resposta) {
+  @if (resposta.codigoRetorno !== 0) {
+    <section id="aviso-retorno" class="feedback feedback-warning" role="alert">
+      <span class="feedback-mark" aria-hidden="true">!</span>
+      <div>
+        <h2>Confira a quantidade do lote</h2>
+        <p>
+          @switch (resposta.codigoRetorno) {
+            @case (4) {
+              A quantidade informada é diferente do total de leituras recebidas ({{ resposta.lidos }}).
+            }
+            @case (8) {
+              A quantidade do trailer não foi informada, por isso não deu para conferir se o lote chegou completo.
+            }
+            @default {
+              {{ resposta.mensagemRetorno ?? 'O processamento terminou com o código ' + resposta.codigoRetorno + '.' }}
+            }
+          }
+          @if (resposta.faturados > 0) {
+            As faturas aceitas foram gravadas.
+          } @else {
+            Nenhuma fatura nova foi gravada neste envio.
+          }
+        </p>
+      </div>
+    </section>
+  }
+
   <section class="panel result-panel" aria-labelledby="resultado-faturas-titulo" aria-live="polite">
     <div class="panel-heading">
       <div>
@@ -154,6 +185,7 @@
             <th scope="col">Ligação</th>
             <th scope="col">Situação</th>
             <th scope="col">Consumo (m³)</th>
+            <th scope="col">Tipo de leitura</th>
             <th scope="col">Fatura</th>
             <th scope="col">Mensagem</th>
           </tr>
@@ -164,6 +196,7 @@
               <td>{{ item.ligacaoId }}</td>
               <td>{{ item.faturada ? 'Faturada' : 'Rejeitada' }}</td>
               <td>{{ item.consumoM3 ?? '—' }}</td>
+              <td>{{ item.tipoLeitura ? rotulosTipoLeitura[item.tipoLeitura] : '—' }}</td>
               <td class="id-cell">{{ item.faturaId ?? '—' }}</td>
               <td>{{ item.mensagem ?? '—' }}</td>
             </tr>

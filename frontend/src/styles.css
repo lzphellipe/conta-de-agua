@@ -519,6 +519,21 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.feedback-warning {
+  border-color: #ecd9ab;
+  background: #fff8e6;
+  color: #5e4818;
+}
+
+.feedback-warning .feedback-mark {
+  background: #f5e3b5;
+  color: #7a5710;
+}
+
+.feedback-warning h2 {
+  color: #6b4d10;
+}
+
 .result-panel {
   border-color: #d4e8df;
 }

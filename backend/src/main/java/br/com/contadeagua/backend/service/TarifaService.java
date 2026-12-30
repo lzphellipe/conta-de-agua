@@ -37,14 +37,13 @@ public class TarifaService {
         }
 
         if (categoria == CategoriaLigacao.SOCIAL && consumoM3 <= 20) {
-            agua = agua.multiply(DESCONTO_SOCIAL);
+            agua = agua.multiply(DESCONTO_SOCIAL).setScale(2, RoundingMode.DOWN);
         }
-        agua = agua.setScale(2, RoundingMode.UNNECESSARY);
 
         BigDecimal esgoto = possuiEsgoto
                 ? agua.multiply(PERCENTUAL_ESGOTO).setScale(2, RoundingMode.HALF_UP)
                 : ZERO;
-        BigDecimal total = agua.add(esgoto).setScale(2, RoundingMode.UNNECESSARY);
+        BigDecimal total = agua.add(esgoto);
         return new CalculoTarifario(agua, esgoto, total, 0);
     }
 

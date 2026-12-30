@@ -1,4 +1,5 @@
 export type OcorrenciaLeitura = 'NORMAL' | 'TROCA' | 'IMPEDIDA';
+export type TipoLeitura = 'REAL' | 'ESTIMADA';
 export type CategoriaTarifaria = 'RESIDENCIAL' | 'SOCIAL' | 'COMERCIAL';
 
 export interface LeituraRequest {
@@ -21,6 +22,7 @@ export interface LeituraResultado {
   mensagem: string | null;
   faturaId: string | null;
   consumoM3: number | null;
+  tipoLeitura: TipoLeitura | null;
 }
 
 export interface FaturaBatchResponse {
@@ -28,6 +30,7 @@ export interface FaturaBatchResponse {
   faturados: number;
   rejeitados: number;
   codigoRetorno: number;
+  mensagemRetorno: string | null;
   resultados: LeituraResultado[];
 }
 
