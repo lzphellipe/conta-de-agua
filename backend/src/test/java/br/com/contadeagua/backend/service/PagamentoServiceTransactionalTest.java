@@ -2,6 +2,7 @@ package br.com.contadeagua.backend.service;
 
 import br.com.contadeagua.backend.api.dto.PagamentoBatchRequest;
 import br.com.contadeagua.backend.api.dto.PagamentoRequest;
+import br.com.contadeagua.backend.domain.CanalEnvio;
 import br.com.contadeagua.backend.domain.CategoriaLigacao;
 import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
@@ -58,6 +59,7 @@ class PagamentoServiceTransactionalTest {
                 LocalDate.of(2026, 11, 10),
                 10,
                 TipoLeitura.REAL,
+                CanalEnvio.CORREIO,
                 new BigDecimal("30.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("30.00")));

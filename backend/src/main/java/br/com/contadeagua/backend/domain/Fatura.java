@@ -49,6 +49,10 @@ public class Fatura {
     @Column(name = "tipo_leitura", nullable = false, length = 10)
     private TipoLeitura tipoLeitura;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "canal_envio", nullable = false, length = 10)
+    private CanalEnvio canalEnvio;
+
     @Column(name = "valor_agua", nullable = false, precision = 9, scale = 2)
     private BigDecimal valorAgua;
 
@@ -83,6 +87,7 @@ public class Fatura {
             LocalDate vencimento,
             int consumoM3,
             TipoLeitura tipoLeitura,
+            CanalEnvio canalEnvio,
             BigDecimal valorAgua,
             BigDecimal valorEsgoto,
             BigDecimal valorTotal) {
@@ -91,6 +96,7 @@ public class Fatura {
         this.vencimento = vencimento;
         this.consumoM3 = consumoM3;
         this.tipoLeitura = tipoLeitura;
+        this.canalEnvio = canalEnvio;
         this.valorAgua = valorAgua;
         this.valorEsgoto = valorEsgoto;
         this.valorMulta = BigDecimal.ZERO.setScale(2);
@@ -134,6 +140,10 @@ public class Fatura {
 
     public TipoLeitura getTipoLeitura() {
         return tipoLeitura;
+    }
+
+    public CanalEnvio getCanalEnvio() {
+        return canalEnvio;
     }
 
     public BigDecimal getValorAgua() {

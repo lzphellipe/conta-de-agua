@@ -6,10 +6,12 @@ import br.com.contadeagua.backend.api.dto.ResultadoEncargosECortes;
 import br.com.contadeagua.backend.domain.CategoriaLigacao;
 import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
+import br.com.contadeagua.backend.domain.OrdemServico;
 import br.com.contadeagua.backend.domain.SituacaoFatura;
 import br.com.contadeagua.backend.domain.SituacaoLigacao;
 import br.com.contadeagua.backend.repository.FaturaRepository;
 import br.com.contadeagua.backend.repository.LigacaoRepository;
+import br.com.contadeagua.backend.repository.OrdemServicoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,12 +34,15 @@ public class ProcessamentoFinanceiroService {
 
     private final FaturaRepository faturaRepository;
     private final LigacaoRepository ligacaoRepository;
+    private final OrdemServicoRepository ordemServicoRepository;
 
     public ProcessamentoFinanceiroService(
             FaturaRepository faturaRepository,
-            LigacaoRepository ligacaoRepository) {
+            LigacaoRepository ligacaoRepository,
+            OrdemServicoRepository ordemServicoRepository) {
         this.faturaRepository = faturaRepository;
         this.ligacaoRepository = ligacaoRepository;
+        this.ordemServicoRepository = ordemServicoRepository;
     }
 
     @Transactional
@@ -111,6 +116,7 @@ public class ProcessamentoFinanceiroService {
             }
             ligacao.cortar();
             ligacaoRepository.saveAndFlush(ligacao);
+            ordemServicoRepository.saveAndFlush(OrdemServico.corte(ligacao, dataProcessamento));
             cortadas.add(ligacao.getId());
         }
         return cortadas;

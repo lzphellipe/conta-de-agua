@@ -25,7 +25,7 @@ class MigracaoTipoLeituraTest {
                     + " (1, 'CLIENTE TESTE', 'RESIDENCIAL', 'ATIVA', FALSE, 0, DATE '2026-10-31')");
             inserir(jdbc, "2026-10", "", "");
 
-            Flyway.configure().dataSource(banco).load().migrate();
+            Flyway.configure().dataSource(banco).target("2").load().migrate();
 
             assertEquals("REAL", jdbc.queryForObject(
                     "SELECT tipo_leitura FROM fatura WHERE referencia = '2026-10'", String.class));

@@ -106,6 +106,7 @@ public class FaturaService {
                 request.vencimento(),
                 apurado.consumoM3(),
                 tipoLeitura,
+                request.canalEnvio(),
                 calculo.valorAgua(),
                 calculo.valorEsgoto(),
                 calculo.valorTotal());

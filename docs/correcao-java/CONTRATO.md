@@ -71,7 +71,17 @@ Cada agente termina com este bloco, e o maestro o registra em `CICLO.md`:
 Proibido para sair do ciclo: apagar, pular ou afrouxar teste, e mudar o valor
 esperado para igualar o que o Java devolve.
 
+## Segunda entrega (respostas de Luiz Felipe, 2026-12-29)
+
+| Id | Deve ser | Decisão |
+| --- | --- | --- |
+| E1 | `fatura.canal_envio` obrigatória, `CORREIO` ou `EMAIL`. O lote traz `canalEnvio`, que vale para todas as faturas dele; sem ele, `CORREIO`. Outro valor devolve 400 e não grava nada. Faturas antigas ficam `CORREIO` | DEC-017 |
+| E2 | Cada ligação cortada grava, na mesma transação, uma `ordem_servico` de tipo `CORTE`, situação `PENDENTE`, com a ligação e a data de processamento, os dados que o COBOL passa à `AGUX900`. Rodar de novo não duplica | DEC-018 |
+
+Banco: migração `V3`, em H2 e PostgreSQL; `V1` e `V2` não mudam. Tela: escolha do
+canal em Faturas e aviso da ordem em Cortes.
+
 ## Fora desta correção
 
-- `fatura.canal_envio` (DEC-015): falta a pessoa dizer o valor.
-- Chamada da `AGUX900` no corte: falta saber como o sistema novo fala com a área de campo.
+- Envio da conta pelo canal escolhido e cadastro do e-mail do cliente.
+- Consulta, conclusão e cancelamento da ordem de serviço.

@@ -114,6 +114,7 @@ class LoteCobolTest {
     @AfterEach
     void limparBanco() {
         jdbc.update("DELETE FROM fatura");
+        jdbc.update("DELETE FROM ordem_servico");
         jdbc.update("DELETE FROM ligacao");
     }
 
@@ -123,6 +124,31 @@ class LoteCobolTest {
         conferirBaixa(postar("/api/pagamentos/baixar", lotePagamentos()));
         conferirEncargosECorte(postar(
                 "/api/encargos-e-cortes/processar", Map.of("dataProcessamento", SYSIN)));
+    }
+
+    @Test
+    void canalDoLoteVaiParaCadaFaturaECorreioEOPadrao() {
+        Map<String, Object> lote = loteLeituras(true);
+        lote.put("canalEnvio", "EMAIL");
+        postar("/api/faturas/processar", lote);
+        assertEquals(List.of("EMAIL 8"), canaisDoMes());
+
+        carregarBanco();
+        postar("/api/faturas/processar", loteLeituras(true));
+        assertEquals(List.of("CORREIO 8"), canaisDoMes());
+    }
+
+    @Test
+    void canalDesconhecidoERecusadoSemGravarFatura() {
+        for (Object canal : new Object[] {"FAX", "email", "", "1", 0, 1, true}) {
+            Map<String, Object> lote = loteLeituras(true);
+            lote.put("canalEnvio", canal);
+
+            assertEquals(HttpStatus.BAD_REQUEST,
+                    http.postForEntity("/api/faturas/processar", lote, String.class).getStatusCode(),
+                    () -> "canal: " + canal);
+            assertEquals(List.of(), faturasDoMes());
+        }
     }
 
     @Test
@@ -284,6 +310,10 @@ class LoteCobolTest {
         assertEquals(
                 List.of("100009 CORTADA"),
                 linhas("SELECT id, situacao FROM ligacao WHERE situacao <> 'ATIVA'"));
+        // No COBOL, a AGUX900 recebe a ligação e a data de processamento.
+        assertEquals(
+                List.of("100009 CORTE PENDENTE 2026-12-15"),
+                linhas("SELECT ligacao_id, tipo, situacao, data_solicitacao FROM ordem_servico"));
     }
 
     private List<String> faturasDoMes() {
@@ -292,6 +322,11 @@ class LoteCobolTest {
                        valor_multa, valor_juros, valor_total, situacao
                   FROM fatura WHERE referencia = '2026-11' ORDER BY ligacao_id
                 """);
+    }
+
+    private List<String> canaisDoMes() {
+        return linhas("SELECT canal_envio, COUNT(*) FROM fatura WHERE referencia = '2026-11'"
+                + " GROUP BY canal_envio");
     }
 
     private List<String> faturasPagas() {
@@ -380,9 +415,9 @@ class LoteCobolTest {
             String situacao, String dataPagamento, String valorPago) {
         jdbc.update("""
                 INSERT INTO fatura (id, ligacao_id, referencia, vencimento, consumo_m3, tipo_leitura,
-                                    valor_agua, valor_esgoto, valor_multa, valor_juros, valor_total,
+                                    canal_envio, valor_agua, valor_esgoto, valor_multa, valor_juros, valor_total,
                                     situacao, data_pagamento, valor_pago)
-                VALUES (?, ?, ?, ?, ?, 'REAL', ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, 'REAL', 'CORREIO', ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 UUID.randomUUID(), ligacaoId, referencia, LocalDate.parse(vencimento), consumo,
                 new BigDecimal(agua), new BigDecimal(esgoto), new BigDecimal(multa),

@@ -15,6 +15,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import {
+  CanalEnvio,
   FaturaBatchResponse,
   OcorrenciaLeitura,
   TipoLeitura,
@@ -61,6 +62,10 @@ export class FaturasComponent {
       validators: [Validators.required],
     }),
     quantidadeTrailer: new FormControl<number | null>(null, [Validators.min(0)]),
+    canalEnvio: new FormControl<CanalEnvio>('CORREIO', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
     leituras: this.leituras,
   });
 
@@ -89,6 +94,7 @@ export class FaturasComponent {
       referencia: dados.referencia,
       vencimento: dados.vencimento,
       dataLeitura: dados.dataLeitura,
+      canalEnvio: dados.canalEnvio,
       leituras: dados.leituras.map((leitura) => ({
         ligacaoId: leitura.ligacaoId!,
         leituraMedidor: leitura.leituraMedidor!,

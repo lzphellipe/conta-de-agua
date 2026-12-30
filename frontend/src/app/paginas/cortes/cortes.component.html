@@ -46,6 +46,7 @@
       <div><dt>Ligações cortadas</dt><dd>{{ resposta.ligacoesCortadas }}</dd></div>
     </dl>
     @if (resposta.ligacaoIds.length > 0) {
+      <p id="aviso-ordens">Cada ligação cortada gerou uma ordem de serviço pendente para a área de campo.</p>
       <div class="result-list">
         <h3>Ligações</h3>
         <ul>

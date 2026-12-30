@@ -3,6 +3,7 @@ package br.com.contadeagua.backend.service;
 import br.com.contadeagua.backend.api.dto.FaturaBatchRequest;
 import br.com.contadeagua.backend.api.dto.FaturaBatchResponse;
 import br.com.contadeagua.backend.api.dto.LeituraRequest;
+import br.com.contadeagua.backend.domain.CanalEnvio;
 import br.com.contadeagua.backend.domain.CategoriaLigacao;
 import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
@@ -71,7 +72,7 @@ class FaturaServiceTest {
                 LocalDate.of(2027, 1, 10),
                 LocalDate.of(2026, 12, 31),
                 List.of(new LeituraRequest(LIGACAO_ID, 115, OcorrenciaLeitura.NORMAL)),
-                1);
+                1, null);
 
         FaturaBatchResponse resposta = faturaService.processar(request);
 
@@ -99,7 +100,7 @@ class FaturaServiceTest {
                 LocalDate.of(2027, 1, 10),
                 LocalDate.of(2026, 12, 31),
                 List.of(new LeituraRequest(LIGACAO_ID, 0, OcorrenciaLeitura.IMPEDIDA)),
-                1);
+                1, null);
 
         FaturaBatchResponse resposta = faturaService.processar(request);
 
@@ -221,7 +222,7 @@ class FaturaServiceTest {
                 LocalDate.of(2027, 1, 10),
                 LocalDate.of(2026, 12, 31),
                 List.of(new LeituraRequest(LIGACAO_ID, medidor, ocorrencia)),
-                quantidadeTrailer);
+                quantidadeTrailer, null);
     }
 
     private void criarHistorico(YearMonth referencia, int consumo, TipoLeitura tipo) {
@@ -231,6 +232,7 @@ class FaturaServiceTest {
                 referencia.plusMonths(1).atDay(10),
                 consumo,
                 tipo,
+                CanalEnvio.CORREIO,
                 new BigDecimal("30.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("30.00")));

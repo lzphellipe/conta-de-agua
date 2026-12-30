@@ -170,3 +170,23 @@
 - **Resposta:** A) Guardar em fatura.tipo_leitura (R = REAL, E = ESTIMADA). Substitui a DEC-012.
 - **Decidido por:** Luiz Felipe, 2026-12-30: “Pode fazer direto na main”
 - **Aberta por:** dados
+
+## DEC-017 — Valores de fatura.canal_envio (completa a DEC-015)
+- **Pergunta:** Quais valores fatura.canal_envio aceita no sistema novo?
+- **Opções:** A) CORREIO e EMAIL, escolhidos no lote; sem escolha, CORREIO. B) Um único valor fixo para todas as faturas.
+- **Recomendação:** A, porque atende os dois canais sem inventar cadastro de cliente.
+- **Regras afetadas:** 
+- **Estado:** fechada
+- **Resposta:** A) CORREIO e EMAIL. A escolha por lote e o padrão CORREIO são detalhe da implementação, ainda sem confirmação.
+- **Decidido por:** Luiz Felipe, 2026-12-30: “Canal de envio pode ser por correio e e-mail”
+- **Aberta por:** dados
+
+## DEC-018 — Aviso do corte à área de campo no lugar da AGUX900
+- **Pergunta:** Como o sistema novo avisa a área de campo quando corta uma ligação, sem a rotina AGUX900?
+- **Opções:** A) Gravar uma ordem de serviço pendente em tabela, junto com o corte. B) Só mudar a situação da ligação, sem aviso.
+- **Recomendação:** A, porque o corte não se perde e a integração pode ser feita depois.
+- **Regras afetadas:** RN-AGUB030-005
+- **Estado:** fechada
+- **Resposta:** A) Gravar uma ordem de serviço pendente em tabela, junto com o corte.
+- **Decidido por:** Luiz Felipe, 2026-12-30: “Aceito a sugestão de gravar a ordem de serviço pendente em tabela”
+- **Aberta por:** dados

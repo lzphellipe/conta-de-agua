@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  CanalEnvio,
   FaturaBatchRequest,
   FaturaBatchResponse,
 } from '../../core/modelos/api.models';
@@ -71,12 +72,16 @@ describe('FaturasComponent', () => {
     fixture.detectChanges();
   });
 
-  function processar(quantidadeTrailer: number | null): void {
+  function processar(
+    quantidadeTrailer: number | null,
+    canalEnvio: CanalEnvio = 'CORREIO',
+  ): void {
     fixture.componentInstance.form.setValue({
       referencia: '2026-11',
       vencimento: '2026-12-10',
       dataLeitura: '2026-11-30',
       quantidadeTrailer,
+      canalEnvio,
       leituras: [
         { ligacaoId: 100001, leituraMedidor: 525, ocorrencia: 'NORMAL' },
       ],
@@ -84,6 +89,16 @@ describe('FaturasComponent', () => {
     fixture.componentInstance.processar();
     fixture.detectChanges();
   }
+
+  it('começa em correio e envia o canal escolhido', () => {
+    expect(
+      pagina.querySelector<HTMLSelectElement>('#canal-envio')!.value,
+    ).toBe('CORREIO');
+
+    processar(3, 'EMAIL');
+
+    expect(requestEnviada?.canalEnvio).toBe('EMAIL');
+  });
 
   it('não mostra aviso quando o código é 0', () => {
     processar(3);

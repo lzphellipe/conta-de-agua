@@ -28,8 +28,20 @@ Registro das voltas previstas em `CONTRATO.md`. Escrito pelo maestro.
 
 **Resultado:** ciclo encerrado, sem item refutado.
 
+## Volta 3, segunda entrega (E1 e E2)
+
+- **De:** maestro · **Ato:** ENTREGAR · **Itens:** E1, E2, `V3`, tela
+- **De:** revisor · **Ato:** REFUTAR · **Itens:** E1
+  - **Prova:** `canalEnvio` com `1` ou `"1"` devolvia 200 e gravava `EMAIL`; o contrato pede 400
+  - **CONFIRMAR:** E2, `V3`, tela e README. No PostgreSQL 16, falha ao gravar a ordem desfez os 40 cortes, e chamadas simultâneas não duplicaram
+
+## Volta 4
+
+- **De:** maestro · **Ato:** ENTREGAR · **Itens:** E1, só o nome do canal é aceito; teste com 7 valores inválidos; teste da tela de cortes
+- **Trava:** `mvn test` 53 de 53, `npm test` 12 de 12, `npm run build` sem erro
+
 ## Fica para a pessoa
 
-- `fatura.canal_envio` (DEC-015): qual valor gravar.
-- `AGUX900`: como o corte avisa a área de campo.
-- `docs/reverso-cobol/`: atualizar o de-para e a paridade com a DEC-016 e aprovar de novo.
+- Confirmar se o canal é escolhido por lote, como está, ou por cliente.
+- Dizer se religar a ligação cancela a ordem de serviço pendente.
+- `docs/reverso-cobol/`: atualizar o de-para e a paridade com as DEC-016 a DEC-018 e aprovar de novo.

@@ -47,6 +47,13 @@
           Total de leituras do lote. Se ficar vazio, as faturas são gravadas, mas o resultado traz um aviso.
         </span>
       </div>
+      <div class="field">
+        <label for="canal-envio">Envio da conta</label>
+        <select id="canal-envio" formControlName="canalEnvio" required>
+          <option value="CORREIO">Correio</option>
+          <option value="EMAIL">E-mail</option>
+        </select>
+      </div>
     </div>
 
     <div class="section-heading">

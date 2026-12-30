@@ -27,10 +27,12 @@ mvn spring-boot:run
 ```
 
 Credenciais devem ser fornecidas pelo ambiente/cofre; não há segredo versionado.
-As tabelas são `ligacao` e `fatura`; `nome_cliente` permanece atributo de
+As tabelas são `ligacao`, `fatura` e `ordem_servico`; `nome_cliente` permanece atributo de
 `ligacao`, pois cadastro de cliente está fora do escopo. `fatura.id` é UUID
 gerado pelo JPA. `fatura.tipo_leitura` guarda se a leitura foi `REAL` ou
-`ESTIMADA`. `canal_envio` segue pendente: falta definir o valor a gravar.
+`ESTIMADA`. `fatura.canal_envio` guarda `CORREIO` ou `EMAIL`; a migração `V3`
+marca como `CORREIO` as faturas que já existiam. O sistema só grava o canal: não
+envia a conta nem guarda o e-mail do cliente.
 
 A migração `V2` marca como `REAL` as faturas que já existiam, porque o tipo não
 era guardado antes. A carga do legado precisa levar `AGU_FATURA.IN_LEITURA` para
@@ -46,6 +48,7 @@ processo de carga de dados da aplicação.
 - `POST /api/faturas/processar` — lote de leituras e geração; corpo traz
   `referencia` (`yyyy-MM`), `vencimento`, `dataLeitura`, `leituras` e
   `quantidadeTrailer`. Sem a quantidade, o lote é gravado e devolve o código 8.
+  `canalEnvio` (`CORREIO` ou `EMAIL`) vale para o lote inteiro; sem ele, `CORREIO`.
 - `POST /api/encargos/processar` — encargos para a data informada.
 - `POST /api/cortes/processar` — seleciona e marca ligações elegíveis.
 - `POST /api/encargos-e-cortes/processar` — executa as duas operações na mesma
@@ -97,7 +100,8 @@ As rotas REST recebem objetos JSON, não os arquivos físicos com registro de
 80 bytes. `quantidadeTrailer` faz o papel da quantidade do trailer; regras de
 abertura/READ do arquivo não pertencem ao transporte HTTP.
 
-A chamada da rotina externa `AGUX900` segue pendente: falta definir como o
-sistema novo fala com a área de campo. O processamento de cortes altera
-`ligacao.situacao`, mas não simula ordem de serviço. Falhas técnicas em um lote
+No lugar da rotina externa `AGUX900`, cada ligação cortada grava uma linha em
+`ordem_servico`, com tipo `CORTE`, situação `PENDENTE` e a data de processamento,
+na mesma transação do corte. Ainda não há rota para consultar ou concluir ordens,
+e religar a ligação não cancela a ordem pendente. Falhas técnicas em um lote
 transacional revertem as alterações do lote.

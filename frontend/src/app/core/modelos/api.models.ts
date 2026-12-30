@@ -1,5 +1,6 @@
 export type OcorrenciaLeitura = 'NORMAL' | 'TROCA' | 'IMPEDIDA';
 export type TipoLeitura = 'REAL' | 'ESTIMADA';
+export type CanalEnvio = 'CORREIO' | 'EMAIL';
 export type CategoriaTarifaria = 'RESIDENCIAL' | 'SOCIAL' | 'COMERCIAL';
 
 export interface LeituraRequest {
@@ -14,6 +15,7 @@ export interface FaturaBatchRequest {
   dataLeitura: string;
   leituras: LeituraRequest[];
   quantidadeTrailer?: number;
+  canalEnvio: CanalEnvio;
 }
 
 export interface LeituraResultado {

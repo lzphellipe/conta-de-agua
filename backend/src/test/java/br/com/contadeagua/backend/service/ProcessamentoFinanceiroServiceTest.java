@@ -2,6 +2,7 @@ package br.com.contadeagua.backend.service;
 
 import br.com.contadeagua.backend.api.dto.ResultadoCortes;
 import br.com.contadeagua.backend.api.dto.ResultadoEncargos;
+import br.com.contadeagua.backend.domain.CanalEnvio;
 import br.com.contadeagua.backend.domain.CategoriaLigacao;
 import br.com.contadeagua.backend.domain.Fatura;
 import br.com.contadeagua.backend.domain.Ligacao;
@@ -10,6 +11,7 @@ import br.com.contadeagua.backend.domain.SituacaoLigacao;
 import br.com.contadeagua.backend.domain.TipoLeitura;
 import br.com.contadeagua.backend.repository.FaturaRepository;
 import br.com.contadeagua.backend.repository.LigacaoRepository;
+import br.com.contadeagua.backend.repository.OrdemServicoRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,15 +39,20 @@ class ProcessamentoFinanceiroServiceTest {
     @Autowired
     private LigacaoRepository ligacaoRepository;
 
+    @Autowired
+    private OrdemServicoRepository ordemServicoRepository;
+
     @BeforeEach
     void limparBanco() {
         faturaRepository.deleteAll();
+        ordemServicoRepository.deleteAll();
         ligacaoRepository.deleteAll();
     }
 
     @AfterEach
     void limparDados() {
         faturaRepository.deleteAll();
+        ordemServicoRepository.deleteAll();
         ligacaoRepository.deleteAll();
     }
 
@@ -58,6 +65,7 @@ class ProcessamentoFinanceiroServiceTest {
                 LocalDate.of(2026, 11, 29),
                 10,
                 TipoLeitura.REAL,
+                CanalEnvio.CORREIO,
                 new BigDecimal("100.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("100.00"));
@@ -100,6 +108,14 @@ class ProcessamentoFinanceiroServiceTest {
         assertEquals(
                 SituacaoLigacao.ATIVA,
                 ligacaoRepository.findById(comUmaFatura.getId()).orElseThrow().getSituacao());
+        var ordens = ordemServicoRepository.findAll();
+        assertEquals(1, ordens.size());
+        assertEquals(elegivel.getId(), ordens.get(0).getLigacao().getId());
+        assertEquals(DATA_PROCESSAMENTO, ordens.get(0).getDataSolicitacao());
+
+        // Rodar de novo não corta nem abre outra ordem.
+        assertEquals(0, processamentoService.processarCortes(DATA_PROCESSAMENTO).ligacoesCortadas());
+        assertEquals(1, ordemServicoRepository.count());
     }
 
     private Ligacao criarLigacao(Long id, CategoriaLigacao categoria) {
@@ -120,6 +136,7 @@ class ProcessamentoFinanceiroServiceTest {
                 vencimento,
                 10,
                 TipoLeitura.REAL,
+                CanalEnvio.CORREIO,
                 new BigDecimal("30.00"),
                 new BigDecimal("0.00"),
                 new BigDecimal("30.00")));
